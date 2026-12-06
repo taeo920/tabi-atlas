@@ -1,4 +1,4 @@
-const styleUrl = "https://tiles.openfreemap.org/styles/dark";
+const styleUrl = "https://tiles.openfreemap.org/styles/fiord";
 const mapLibreUrl = "https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.js";
 const bridgeUrl = "https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js";
 
@@ -7,6 +7,22 @@ const attribution =
   '<a href="https://openmaptiles.org/">OpenMapTiles</a>';
 
 const noRail = ["!", ["in", ["get", "class"], ["literal", ["rail", "transit"]]]];
+const noRailLegacy = ["!in", "class", "rail", "transit"];
+
+// Keep the added condition in the same filter syntax as the provider's layer.
+function usesLegacyFilter(filter) {
+  if (!Array.isArray(filter)) return false;
+  const [operator, ...args] = filter;
+  if (operator === "all" || operator === "any") {
+    return args.some(usesLegacyFilter);
+  }
+  if (["!in", "!has", "none"].includes(operator)) return true;
+  return (
+    ["==", "!=", "<", "<=", ">", ">=", "in"].includes(operator) &&
+    typeof args[0] === "string" &&
+    !Array.isArray(args[1])
+  );
+}
 
 let renderer;
 function loadRenderer() {
@@ -31,7 +47,9 @@ export function hideBaseRail(style) {
         if (!["transportation", "transportation_name"].includes(layer["source-layer"])) {
           return layer;
         }
-        return { ...layer, filter: layer.filter ? ["all", layer.filter, noRail] : noRail };
+        const filter = layer.filter;
+        const railFilter = filter && usesLegacyFilter(filter) ? noRailLegacy : noRail;
+        return { ...layer, filter: filter ? ["all", filter, railFilter] : railFilter };
       }),
   };
 }

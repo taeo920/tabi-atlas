@@ -8,7 +8,7 @@ Use Node 22 and npm. Run `npm ci`, then `npm run dev`. Open the URL Vite prints.
 
 ## Map providers
 
-The default map uses Leaflet and MapLibre with the dark OpenFreeMap vector basemap. The style hides the basemap's rail lines so the three rail overlays control track visibility. A simplified central Tokyo orientation map sits below the basemap if the network or WebGL is unavailable.
+The default map uses Leaflet and MapLibre with OpenFreeMap's blue-gray Fiord vector basemap. The style hides the basemap's rail lines so the three rail overlays control track visibility. A simplified central Tokyo orientation map sits below the basemap if the network or WebGL is unavailable.
 
 To use Google Maps, enable Maps JavaScript API and billing in your Google Cloud project. Create a browser key, restrict it to Maps JavaScript API and the HTTP referrers for your local development and published sites. For example, allow `http://127.0.0.1:5173/*` and `https://YOUR-USER.github.io/*`. Set quotas appropriate to your budget. Copy `.env.example` to `.env.local`, set `VITE_GOOGLE_MAPS_API_KEY`, then restart Vite or rebuild. Browser keys appear in the served JavaScript by design.
 

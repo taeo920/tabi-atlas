@@ -1,4 +1,4 @@
-import { colors } from "./places";
+import { colors, exploreLabelZoom } from "./places";
 import { railOverlay } from "./rail";
 import { prepareBasemap } from "./vectorBasemap";
 
@@ -29,6 +29,21 @@ function highlightControls() {
       active?.(false);
       next?.(true);
       active = next;
+    },
+  };
+}
+function exploreLabels(getZoom) {
+  const labels = [];
+  return {
+    add(boundary, setVisible) {
+      labels.push({ minZoom: exploreLabelZoom(boundary), setVisible });
+    },
+    clear() {
+      labels.length = 0;
+    },
+    refresh() {
+      const zoom = getZoom();
+      for (const { minZoom, setVisible } of labels) setVisible(zoom >= minZoom);
     },
   };
 }
@@ -82,6 +97,8 @@ export function leafletMap(host, onBounds, onOpen, overview, onRailError, onBase
   map.on("zoomend", rail.refresh);
   const group = L.layerGroup().addTo(map);
   const highlights = highlightControls();
+  const labels = exploreLabels(() => map.getZoom());
+  map.on("zoomend", labels.refresh);
   const report = () => {
     const b = map.getBounds();
     onBounds(
@@ -115,6 +132,7 @@ export function leafletMap(host, onBounds, onOpen, overview, onRailError, onBase
     highlight: highlights.show,
     render(places) {
       highlights.clear();
+      labels.clear();
       group.clearLayers();
       for (const p of places) {
         if (p.boundary) {
@@ -125,11 +143,17 @@ export function leafletMap(host, onBounds, onOpen, overview, onRailError, onBase
           }).addTo(group);
           const label = document.createElement("span");
           label.textContent = p.name;
-          area.bindTooltip(label, {
-            permanent: true,
-            direction: "center",
-            className: "park-name",
-            interactive: true,
+          labels.add(p.boundary, (visible) => {
+            if (visible && !area.getTooltip()) {
+              area.bindTooltip(label, {
+                permanent: true,
+                direction: "center",
+                className: "park-name",
+                interactive: true,
+              });
+            } else if (!visible && area.getTooltip()) {
+              area.unbindTooltip();
+            }
           });
           area.on("click", () => onOpen(p));
           highlights.register(p.id, (active) => {
@@ -160,6 +184,7 @@ export function leafletMap(host, onBounds, onOpen, overview, onRailError, onBase
           });
         }
       }
+      labels.refresh();
     },
     destroy() {
       disposed = true;
@@ -249,7 +274,11 @@ export async function googleMap(host, onBounds, onOpen, key, overview, onRailErr
     },
     onRailError
   );
-  const zoomListener = map.addListener("zoom_changed", rail.refresh);
+  const labels = exploreLabels(() => map.getZoom());
+  const zoomListener = map.addListener("zoom_changed", () => {
+    rail.refresh();
+    labels.refresh();
+  });
   const listener = map.addListener("idle", () => {
     const b = map.getBounds();
     if (b) onBounds(b.toJSON(), map.getZoom());
@@ -259,6 +288,7 @@ export async function googleMap(host, onBounds, onOpen, key, overview, onRailErr
   const highlights = highlightControls();
   function clear() {
     highlights.clear();
+    labels.clear();
     overlays.forEach((o) => {
       g.event.clearInstanceListeners(o);
       o.setMap(null);
@@ -314,6 +344,7 @@ export async function googleMap(host, onBounds, onOpen, key, overview, onRailErr
         });
         const marker = new g.Marker({
           map,
+          visible: !p.boundary,
           position: { lat: p.lat, lng: p.lng },
           title: p.name,
           icon: p.boundary
@@ -331,13 +362,16 @@ export async function googleMap(host, onBounds, onOpen, key, overview, onRailErr
         });
         marker.addListener("click", () => onOpen(p));
         overlays.push(marker);
-        if (!p.boundary) {
+        if (p.boundary) {
+          labels.add(p.boundary, (visible) => marker.setVisible(visible));
+        } else {
           highlights.register(p.id, (active) => {
             marker.setIcon(pinIcon(active));
             marker.setZIndex(active ? 1000000 : undefined);
           });
         }
       }
+      labels.refresh();
     },
     destroy() {
       listener.remove();

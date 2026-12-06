@@ -31,6 +31,18 @@ export function normalize(value) {
     .toLowerCase()
     .trim();
 }
+// Both map providers use a 256-pixel Web Mercator world at zoom zero.
+export function exploreLabelZoom(boundary) {
+  const latitudes = boundary.map(([lat]) => lat);
+  const longitudes = boundary.map(([, lng]) => lng);
+  const mercatorY = (lat) => Math.asinh(Math.tan((lat * Math.PI) / 180));
+  const width = (256 * (Math.max(...longitudes) - Math.min(...longitudes))) / 360;
+  const height =
+    (256 * (mercatorY(Math.max(...latitudes)) - mercatorY(Math.min(...latitudes)))) /
+    (2 * Math.PI);
+  // Require a footprint wide enough to read as an area and tall enough for one line.
+  return Math.log2(Math.max(72 / width, 24 / height));
+}
 export function matches(p, selectedTypes, tags, query) {
   const overlaps = (terms, values) =>
     !terms.length || terms.some((term) => values.includes(term));
