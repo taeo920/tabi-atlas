@@ -1,6 +1,6 @@
 # Tabi Atlas
 
-A React trip map for Japan 2027. Ten sample places in Tokyo demonstrate point markers, area boundaries, photos, transit directions and overlapping types.
+A React trip map for Japan 2027 with places across Japan, including area outlines, transit directions, photos and ticket options where available.
 
 ## Run locally
 
@@ -36,7 +36,7 @@ Edit `src/data/places.json`. Array order sets the default list order. The first 
 | japanese, notes, transit | Optional strings. Keep group notes in the JSON. |
 | website | Optional absolute HTTP or HTTPS URL. The place modal shows a Visit website link when provided. |
 | images | Optional array of objects with url, alt, credit and source. Credit and source appear in the modal. Local images can live in public/photos with relative URLs such as ./photos/temple.jpg. |
-| boundary | Required for Explore. Supply at least three perimeter vertices in order as [latitude, longitude]. The sample park outlines are approximate. |
+| boundary | Required for Explore. Supply at least three perimeter vertices in order as [latitude, longitude]. The outlines in the trip data are approximate. |
 | prices | Optional array of price objects in display order. Each entry needs a nonnegative numeric `jpy` amount and can include a `title` and `description`. Omit the field or use an empty array to hide Pricing. |
 
 For example, a place can have two ticket options:

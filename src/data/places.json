@@ -1,280 +1,969 @@
 [
   {
-    "id": "senso-ji",
-    "name": "Sensō-ji Temple",
-    "japanese": "浅草寺",
-    "neighborhood": "Asakusa",
-    "lat": 35.7148,
-    "lng": 139.7967,
+    "id": "ghibli-museum",
+    "name": "Ghibli Museum",
+    "japanese": "三鷹の森ジブリ美術館",
+    "neighborhood": "Mitaka, Tokyo",
+    "lat": 35.69623,
+    "lng": 139.57043,
     "types": [
       "Do"
     ],
     "tags": [
-      "Culture",
-      "Temple"
+      "Animation",
+      "Museum",
+      "Reservations"
     ],
-    "description": "Enter through Kaminarimon and walk the length of Nakamise to the main hall. After dusk the temple grounds take on a different character as the storefronts close and the pagoda lights up.",
-    "transit": "Take the Ginza or Asakusa Line to Asakusa Station, then walk toward Kaminarimon.",
-    "notes": "Consider an evening visit for photos.",
-    "images": [
-      {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Sensoji_at_night.JPG/960px-Sensoji_at_night.JPG",
-        "credit": "Kakidai · CC BY-SA 3.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Sensoji_at_night.JPG"
-      },
-      {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Hozo_Gate_and_5-Storeyed_Pagoda%2C_Asakusa%2C_Tokyo_-_panoramio.jpg/960px-Hozo_Gate_and_5-Storeyed_Pagoda%2C_Asakusa%2C_Tokyo_-_panoramio.jpg",
-        "credit": "Photo credits & license",
-        "source": "https://commons.wikimedia.org/wiki/File:Hozo_Gate_and_5-Storeyed_Pagoda%2C_Asakusa%2C_Tokyo_-_panoramio.jpg"
-      }
-    ],
+    "description": "Studio Ghibli’s museum pairs exhibits on animation with a short film in its Saturn Theater and a rooftop robot from Castle in the Sky.",
+    "website": "https://www.ghibli-museum.jp/en/tickets/",
+    "transit": "Take the JR Chuo Line to Mitaka Station, then walk about 15 minutes from the south exit or take the museum community bus.",
+    "notes": "Timed tickets are advance purchase only. Lawson typically releases the following month on the 10th at 10:00 a.m. Japan time.",
     "prices": [
       {
-        "title": "Temple grounds",
+        "title": "Adult (19+)",
+        "jpy": 1000
+      },
+      {
+        "title": "Ages 13–18",
+        "jpy": 700
+      },
+      {
+        "title": "Ages 7–12",
+        "jpy": 400
+      },
+      {
+        "title": "Ages 4–6",
+        "jpy": 100
+      },
+      {
+        "title": "Ages 3 and under",
+        "jpy": 0
+      }
+    ],
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Ghibli_Museum_2024.JPG/960px-Ghibli_Museum_2024.JPG",
+        "alt": "Ghibli Museum exterior in Mitaka",
+        "credit": "Fotointheworld · CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Ghibli_Museum_2024.JPG"
+      }
+    ]
+  },
+  {
+    "id": "universal-studios-japan",
+    "name": "Universal Studios Japan",
+    "japanese": "ユニバーサル・スタジオ・ジャパン",
+    "neighborhood": "Konohana, Osaka",
+    "lat": 34.6684,
+    "lng": 135.4326,
+    "types": [
+      "Do"
+    ],
+    "tags": [
+      "Theme park",
+      "Roller coasters",
+      "Nintendo"
+    ],
+    "description": "Osaka’s Universal park includes Super Nintendo World, the Wizarding World of Harry Potter and coasters such as The Flying Dinosaur.",
+    "website": "https://www.usj.co.jp/web/en/us",
+    "transit": "Take the JR Yumesaki Line to Universal City Station, transferring at Nishikujo if needed. The entrance is about five minutes on foot.",
+    "notes": "Studio Pass prices depend on date and demand. Express Passes are separate from admission. Check the official ticket calendar and Super Nintendo World timed-entry rules for the visit date.",
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Universal_Studios_in_Japan.jpg/960px-Universal_Studios_in_Japan.jpg",
+        "alt": "Universal Studios Japan entrance",
+        "credit": "Leeyj0401 · CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Universal_Studios_in_Japan.jpg"
+      }
+    ]
+  },
+  {
+    "id": "pokemon-center-shibuya",
+    "name": "Pokémon Center Shibuya",
+    "japanese": "ポケモンセンターシブヤ",
+    "neighborhood": "Shibuya, Tokyo",
+    "lat": 35.66208,
+    "lng": 139.69866,
+    "types": [
+      "Do"
+    ],
+    "tags": [
+      "Pokémon",
+      "Shopping",
+      "Nintendo"
+    ],
+    "description": "Official Pokémon shop on the sixth floor of Shibuya PARCO. Browse plush, cards and merchandise and look for Mewtwo at the entrance.",
+    "website": "https://shop.pokemon.co.jp/en/shop/pokemoncenter-shibuya",
+    "transit": "Walk about five minutes from Shibuya Station to Shibuya PARCO, then head to 6F.",
+    "notes": "Shibuya is the branch pinned here. Nintendo TOKYO is on the same floor.",
+    "prices": [
+      {
+        "title": "Store entry",
+        "jpy": 0
+      }
+    ],
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Pok%C3%A9mon_Center_Shibuya_%2852506444605%29.jpg/960px-Pok%C3%A9mon_Center_Shibuya_%2852506444605%29.jpg",
+        "alt": "Pokémon Center Shibuya",
+        "credit": "Dick Thomas Johnson · CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Pok%C3%A9mon_Center_Shibuya_%2852506444605%29.jpg"
+      }
+    ]
+  },
+  {
+    "id": "akihabara",
+    "name": "Akihabara",
+    "japanese": "秋葉原",
+    "neighborhood": "Chiyoda, Tokyo",
+    "lat": 35.7003,
+    "lng": 139.7704,
+    "types": [
+      "Explore"
+    ],
+    "tags": [
+      "Animation",
+      "Gaming",
+      "Shopping"
+    ],
+    "description": "Explore Electric Town around Chuo-dori for retro games, electronics, anime, manga and collectibles.",
+    "website": "https://www.gotokyo.org/en/destinations/central-tokyo/akihabara/index.html",
+    "transit": "Start at the Electric Town exit of JR Akihabara Station. Suehirocho Station on the Ginza Line is another good starting point.",
+    "notes": "The outline covers the main Electric Town shopping area for planning.",
+    "boundary": [
+      [
+        35.7048,
+        139.7679
+      ],
+      [
+        35.7045,
+        139.7726
+      ],
+      [
+        35.7004,
+        139.7742
+      ],
+      [
+        35.6975,
+        139.7734
+      ],
+      [
+        35.6974,
+        139.7682
+      ],
+      [
+        35.7001,
+        139.7674
+      ]
+    ],
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Akihabara_01.jpg/960px-Akihabara_01.jpg",
+        "alt": "Chuo-dori in Akihabara Electric Town",
+        "credit": "Ocdp · CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Akihabara_01.jpg"
+      }
+    ]
+  },
+  {
+    "id": "golden-gai",
+    "name": "Shinjuku Golden Gai",
+    "japanese": "新宿ゴールデン街",
+    "neighborhood": "Kabukicho, Tokyo",
+    "lat": 35.6939,
+    "lng": 139.7048,
+    "types": [
+      "Explore"
+    ],
+    "tags": [
+      "Nightlife",
+      "Bars",
+      "Walking"
+    ],
+    "description": "A cluster of narrow alleyways packed with small, independently run bars beside Hanazono Shrine.",
+    "website": "https://www.gotokyo.org/en/spot/62/index.html",
+    "transit": "Walk from Shinjuku-sanchome Station, exit E1, or from JR Shinjuku Station’s east exit.",
+    "notes": "Check each bar’s cover charge and opening hours at the door. The outline is approximate.",
+    "boundary": [
+      [
+        35.69442,
+        139.70443
+      ],
+      [
+        35.69436,
+        139.70505
+      ],
+      [
+        35.69383,
+        139.70526
+      ],
+      [
+        35.69353,
+        139.7049
+      ],
+      [
+        35.69363,
+        139.70439
+      ]
+    ],
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Shinjuku_Golden_Gai.jpg/960px-Shinjuku_Golden_Gai.jpg",
+        "alt": "An alleyway in Shinjuku Golden Gai",
+        "credit": "てらたにこういち · CC BY 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Shinjuku_Golden_Gai.jpg"
+      }
+    ]
+  },
+  {
+    "id": "baltimore-golden-gai",
+    "name": "Baltimore Jazz Bar",
+    "japanese": "ボルチモア",
+    "neighborhood": "Golden Gai, Tokyo",
+    "lat": 35.69399,
+    "lng": 139.70481,
+    "types": [
+      "Eat"
+    ],
+    "tags": [
+      "Bars",
+      "Nightlife",
+      "Jazz"
+    ],
+    "description": "A tiny Golden Gai jazz bar listed at 1-1-8 Kabukicho. The pin is approximate within that address.",
+    "website": "https://ww.shopcard.me/card/81646/en?from_group=43a65f2516",
+    "transit": "Walk from Shinjuku-sanchome Station, exit E1, and look for the Baltimore sign in Golden Gai.",
+    "notes": "A local Golden Gai map lists the bar. Current hours and cover charge are unconfirmed, so treat it as a stop to check while exploring the alleys."
+  },
+  {
+    "id": "kurokawa-onsen",
+    "name": "Kurokawa Onsen",
+    "japanese": "黒川温泉",
+    "neighborhood": "Minamioguni, Kumamoto",
+    "lat": 33.07771,
+    "lng": 131.14194,
+    "types": [
+      "Explore"
+    ],
+    "tags": [
+      "Onsen",
+      "Ryokan",
+      "Walking"
+    ],
+    "description": "A riverside hot-spring village with small lanes, ryokan and outdoor baths. Participating inns accept the wooden Nyuto Tegata bath-hopping pass.",
+    "website": "https://www.kurokawaonsen.or.jp/en/access/",
+    "transit": "Check highway buses from Hakata or the Kyushu Odan Bus from Kumamoto to Kurokawa Onsen. Reserve ahead where possible.",
+    "notes": "The outline marks the walkable village core. Check bath availability with the visitor center.",
+    "prices": [
+      {
+        "title": "Adult bath-hopping pass",
+        "jpy": 1500,
+        "description": "Covers up to three participating outdoor baths."
+      }
+    ],
+    "boundary": [
+      [
+        33.0806,
+        131.1383
+      ],
+      [
+        33.0807,
+        131.1445
+      ],
+      [
+        33.0785,
+        131.147
+      ],
+      [
+        33.075,
+        131.1463
+      ],
+      [
+        33.0751,
+        131.14
+      ],
+      [
+        33.0777,
+        131.1377
+      ]
+    ],
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Kurokawa-onsen.jpg/960px-Kurokawa-onsen.jpg",
+        "alt": "Kurokawa Onsen village",
+        "credit": "Igorberger · CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Kurokawa-onsen.jpg"
+      }
+    ]
+  },
+  {
+    "id": "oyado-hanabo",
+    "name": "Oyado Hanabo",
+    "japanese": "お宿 華坊",
+    "neighborhood": "Shichitaki Onsen, Kumamoto",
+    "lat": 33.081488,
+    "lng": 131.114996,
+    "types": [
+      "Eat",
+      "Stay"
+    ],
+    "tags": [
+      "Ryokan",
+      "Onsen",
+      "Kaiseki"
+    ],
+    "description": "A wooded riverside ryokan near Kurokawa Onsen with detached guest rooms, private hot-spring baths and seasonal kaiseki meal plans.",
+    "website": "https://www.hanabou.com/",
+    "transit": "Take a bus to Kurokawa Onsen and arrange the final ride with the inn in advance. Confirm local taxi availability before relying on it.",
+    "notes": "The restaurant is presented as part of the stay. Ask before booking whether the inn can accommodate a strictly gluten-free pescatarian meal, including shared preparation and seasonings. Room and meal-plan rates vary by date."
+  },
+  {
+    "id": "fuji-q-highland",
+    "name": "Fuji-Q Highland",
+    "japanese": "富士急ハイランド",
+    "neighborhood": "Fujiyoshida, Yamanashi",
+    "lat": 35.48685,
+    "lng": 138.78057,
+    "types": [
+      "Do"
+    ],
+    "tags": [
+      "Theme park",
+      "Roller coasters",
+      "Mt. Fuji"
+    ],
+    "description": "An amusement park near Mount Fuji known for Fujiyama, Eejanaika, Takabisha and Zokkon.",
+    "website": "https://www.fujiq.jp/en/ticket/index.html",
+    "transit": "Take the Fujikyu Railway to Fujikyu-Highland Station or a highway bus to the Fuji-Q Highland stop.",
+    "notes": "Ride operations can change with weather or maintenance. Check the ride schedule before traveling.",
+    "prices": [
+      {
+        "title": "Park entry",
+        "jpy": 0,
+        "description": "Individual attractions cost extra."
+      },
+      {
+        "title": "Adult one-day ride pass, from",
+        "jpy": 6000,
+        "description": "Published range is ¥6,000 to ¥7,800, depending on the date."
+      }
+    ],
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Fuji-Q_Highland_%2849321868041%29.jpg/960px-Fuji-Q_Highland_%2849321868041%29.jpg",
+        "alt": "Fuji-Q Highland amusement park",
+        "credit": "Dick Thomas Johnson · CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Fuji-Q_Highland_%2849321868041%29.jpg"
+      }
+    ]
+  },
+  {
+    "id": "teamlab-borderless",
+    "name": "teamLab Borderless",
+    "japanese": "チームラボボーダレス",
+    "neighborhood": "Azabudai Hills, Tokyo",
+    "lat": 35.66001,
+    "lng": 139.74131,
+    "types": [
+      "Do"
+    ],
+    "tags": [
+      "teamLab",
+      "Digital art"
+    ],
+    "description": "Walk through an interconnected digital art museum where projected works move between rooms.",
+    "website": "https://www.teamlab.art/e/tokyo/",
+    "transit": "Take the Tokyo Metro Hibiya Line to Kamiyacho, exit 5. Follow the signs into Azabudai Hills Garden Plaza B, B1.",
+    "notes": "The current museum is in Azabudai Hills. Reserve a dated ticket.",
+    "prices": [
+      {
+        "title": "Adult admission, from",
+        "jpy": 3400,
+        "description": "Varies by date and time."
+      }
+    ],
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/TeamLab_Borderless_Azabudai_Hills.jpg/960px-TeamLab_Borderless_Azabudai_Hills.jpg",
+        "alt": "teamLab Borderless at Azabudai Hills",
+        "credit": "DannyWithLove · CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:TeamLab_Borderless_Azabudai_Hills.jpg"
+      }
+    ]
+  },
+  {
+    "id": "teamlab-planets",
+    "name": "teamLab Planets TOKYO",
+    "japanese": "チームラボプラネッツ TOKYO",
+    "neighborhood": "Toyosu, Tokyo",
+    "lat": 35.64918,
+    "lng": 139.78977,
+    "types": [
+      "Do"
+    ],
+    "tags": [
+      "teamLab",
+      "Digital art"
+    ],
+    "description": "An immersive museum with barefoot water installations, mirrored spaces and interactive artworks.",
+    "website": "https://www.teamlab.art/e/planets/",
+    "transit": "Take the Yurikamome to Shin-Toyosu Station, exit 1A. Toyosu Station is also within walking distance.",
+    "notes": "Currently scheduled through the end of 2027. Bring clothing suitable for walking barefoot in water.",
+    "prices": [
+      {
+        "title": "Adult admission, from",
+        "jpy": 3800,
+        "description": "Varies by date and time."
+      }
+    ],
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/At_teamLab_Planets_%2848277798316%29.jpg/960px-At_teamLab_Planets_%2848277798316%29.jpg",
+        "alt": "Visitors inside teamLab Planets",
+        "credit": "Big Ben in Japan · CC BY-SA 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:At_teamLab_Planets_%2848277798316%29.jpg"
+      }
+    ]
+  },
+  {
+    "id": "teamlab-biovortex-kyoto",
+    "name": "teamLab Biovortex Kyoto",
+    "japanese": "チームラボ バイオヴォルテックス 京都",
+    "neighborhood": "Minami, Kyoto",
+    "lat": 34.98375,
+    "lng": 135.76542,
+    "types": [
+      "Do"
+    ],
+    "tags": [
+      "teamLab",
+      "Digital art"
+    ],
+    "description": "A large permanent museum of immersive digital installations south of Kyoto Station.",
+    "website": "https://www.teamlab.art/e/kyoto/",
+    "transit": "Walk about seven minutes from Kyoto Station’s Hachijo East exit.",
+    "notes": "Advance timed tickets are recommended.",
+    "prices": [
+      {
+        "title": "Adult admission, from",
+        "jpy": 3800,
+        "description": "Varies by date and time."
+      }
+    ]
+  },
+  {
+    "id": "teamlab-botanical-garden-osaka",
+    "name": "teamLab Botanical Garden Osaka",
+    "japanese": "チームラボ ボタニカルガーデン 大阪",
+    "neighborhood": "Nagai, Osaka",
+    "lat": 34.61074,
+    "lng": 135.52145,
+    "types": [
+      "Do"
+    ],
+    "tags": [
+      "teamLab",
+      "Digital art",
+      "Outdoor"
+    ],
+    "description": "An outdoor nighttime exhibition that uses the paths, ponds and vegetation of Nagai Botanical Garden as part of the artwork.",
+    "website": "https://www.teamlab.art/e/botanicalgarden/",
+    "transit": "Walk about 10 minutes from Nagai Station, Osaka Metro Midosuji Line exit 3, to the botanical garden entrance.",
+    "notes": "This is an evening exhibition. Check the seasonal entry time and weather.",
+    "prices": [
+      {
+        "title": "Adult admission, from",
+        "jpy": 1800,
+        "description": "Varies by date."
+      }
+    ]
+  },
+  {
+    "id": "teamlab-field",
+    "name": "teamLab Field of Wind, Rain and Sun",
+    "japanese": "チームラボ：風と雨と太陽の草原",
+    "neighborhood": "Wakaehigashimachi, Higashiosaka",
+    "lat": 34.65874,
+    "lng": 135.610041,
+    "types": [
+      "Do"
+    ],
+    "tags": [
+      "teamLab",
+      "Digital art",
+      "Outdoor",
+      "Reservations"
+    ],
+    "description": "A planted field and outdoor installation at A Cafe in the Field of the Can Can Factory.",
+    "website": "https://www.teamlab.art/e/field/",
+    "transit": "Walk about 12 minutes from Kintetsu Wakae-Iwata Station. The café is at 1-1-15 Wakaehigashimachi.",
+    "notes": "Exhibition access is for café guests. Check available café reservations and meal pricing on the official page."
+  },
+  {
+    "id": "teamlab-forest-fukuoka",
+    "name": "teamLab Forest Fukuoka",
+    "japanese": "チームラボフォレスト 福岡",
+    "neighborhood": "Jigyohama, Fukuoka",
+    "lat": 33.59548,
+    "lng": 130.36371,
+    "types": [
+      "Do"
+    ],
+    "tags": [
+      "teamLab",
+      "Digital art"
+    ],
+    "description": "An interactive museum with a digital forest for collecting virtual animals and spaces that respond to movement.",
+    "website": "https://www.teamlab.art/e/forest/",
+    "transit": "Walk from Tojinmachi Subway Station to BOSS E・ZO FUKUOKA next to the PayPay Dome. The museum is on 5F.",
+    "prices": [
+      {
+        "title": "Adult admission, from",
+        "jpy": 2400,
+        "description": "Check pricing for the visit date."
+      }
+    ]
+  },
+  {
+    "id": "teamlab-future-park-okinawa",
+    "name": "teamLab Future Park Okinawa",
+    "japanese": "チームラボ 学ぶ！未来の遊園地 沖縄",
+    "neighborhood": "Omoromachi, Naha",
+    "lat": 26.22291,
+    "lng": 127.69757,
+    "types": [
+      "Do"
+    ],
+    "tags": [
+      "teamLab",
+      "Digital art"
+    ],
+    "description": "Interactive digital play and collaborative art installations on the third floor of T Galleria Okinawa.",
+    "website": "https://www.teamlab.art/e/futurepark-okinawa/",
+    "transit": "Take the Yui Rail to Omoromachi Station. T Galleria Okinawa is next to the station.",
+    "prices": [
+      {
+        "title": "Adult admission",
+        "jpy": 2000
+      }
+    ]
+  },
+  {
+    "id": "teamlab-ruins-and-heritage",
+    "name": "teamLab Ruins and Heritage: Rinkan Spa & Tea Ceremony",
+    "japanese": "チームラボ 廃墟と遺跡",
+    "neighborhood": "Mifuneyama Rakuen, Takeo, Saga",
+    "lat": 33.18191,
+    "lng": 130.01825,
+    "types": [
+      "Do"
+    ],
+    "tags": [
+      "teamLab",
+      "Digital art",
+      "Onsen"
+    ],
+    "description": "Art installations in the ruins of a former bathhouse at Mifuneyama Rakuen, with tea access and a separate bath and sauna option.",
+    "website": "https://www.teamlab.art/e/mifuneyamarakuen-sauna/",
+    "transit": "From JR Takeo-Onsen Station take a bus to Mifuneyama Rakuen or a short taxi ride.",
+    "notes": "Check the official booking page for the specific tea or bath plan and the current operating calendar. The pin marks the Mifuneyama Rakuen property.",
+    "prices": [
+      {
+        "title": "Tea and exhibition, from",
+        "jpy": 700
+      },
+      {
+        "title": "Bath and sauna plan, from",
+        "jpy": 4400
+      }
+    ]
+  },
+  {
+    "id": "teamlab-mifuneyama-hotel",
+    "name": "teamLab at Mifuneyama Rakuen Hotel",
+    "japanese": "御船山楽園ホテル",
+    "neighborhood": "Mifuneyama Rakuen, Takeo, Saga",
+    "lat": 33.1821,
+    "lng": 130.01805,
+    "types": [
+      "Do"
+    ],
+    "tags": [
+      "teamLab",
+      "Digital art"
+    ],
+    "description": "A hotel lobby installation of light-filled lamps at the same property as Ruins and Heritage.",
+    "website": "https://www.teamlab.art/e/mifuneyama_lamp/",
+    "transit": "From JR Takeo-Onsen Station take a bus to Mifuneyama Rakuen or a short taxi ride.",
+    "notes": "Access is for guests of the listed inns, eligible tea-house customers or holders of the Ruins and Heritage ticket. The pin is approximate within the Mifuneyama Rakuen property."
+  },
+  {
+    "id": "teamlab-matama-beach",
+    "name": "teamLab Gallery Matama Beach",
+    "japanese": "チームラボギャラリー真玉海岸",
+    "neighborhood": "Usuno, Bungotakada, Oita",
+    "lat": 33.62731,
+    "lng": 131.47594,
+    "types": [
+      "Do"
+    ],
+    "tags": [
+      "teamLab",
+      "Digital art"
+    ],
+    "description": "A small permanent gallery near Matama Beach with a digital installation inspired by seasonal flowers of the Kunisaki Peninsula.",
+    "website": "https://www.city.bungotakada.oita.jp/site/showanomachi/1288.html",
+    "transit": "Check local bus service from Bungotakada toward Usuno or arrange a taxi from JR Usa Station.",
+    "prices": [
+      {
+        "title": "Adult gallery ticket",
+        "jpy": 420
+      },
+      {
+        "title": "Three-gallery pass",
+        "jpy": 1000,
+        "description": "Also covers the Shōwa no Machi gallery and the Nagasakibana digital art museum."
+      }
+    ]
+  },
+  {
+    "id": "teamlab-showa-no-machi",
+    "name": "teamLab Gallery Shōwa no Machi",
+    "japanese": "チームラボギャラリー昭和の町",
+    "neighborhood": "Shōwa Roman Gura, Bungotakada, Oita",
+    "lat": 33.55758,
+    "lng": 131.43906,
+    "types": [
+      "Do"
+    ],
+    "tags": [
+      "teamLab",
+      "Digital art"
+    ],
+    "description": "A permanent gallery in Bungotakada’s retro Shōwa district. Its interactive installation brings visitors’ drawings into a digital field.",
+    "website": "https://www.city.bungotakada.oita.jp/site/showanomachi/1329.html",
+    "transit": "Take a bus or taxi from JR Usa Station to Bungotakada, then walk to Shōwa Roman Gura.",
+    "prices": [
+      {
+        "title": "Adult gallery ticket",
+        "jpy": 440
+      },
+      {
+        "title": "Three-gallery pass",
+        "jpy": 1000
+      }
+    ]
+  },
+  {
+    "id": "teamlab-tashibunosho",
+    "name": "teamLab Tashibunosho at Bungotakada City Hall",
+    "japanese": "四季千年神田図－田染荘",
+    "neighborhood": "Korenagamachi, Bungotakada, Oita",
+    "lat": 33.55656,
+    "lng": 131.44711,
+    "types": [
+      "Do"
+    ],
+    "tags": [
+      "teamLab",
+      "Digital art"
+    ],
+    "description": "A permanent digital work depicting the seasonal life of the Tashibunosho terraced rice fields, displayed at the city hall.",
+    "website": "https://www.city.bungotakada.oita.jp/site/showanomachi/1330.html",
+    "transit": "Take a bus or taxi from JR Usa Station to Bungotakada’s Takada City Hall building.",
+    "notes": "Check the city’s listing for viewing hours before making a separate trip."
+  },
+  {
+    "id": "teamlab-ginza-six",
+    "name": "teamLab at GINZA SIX",
+    "japanese": "生命の壁にある水粒子の宇宙",
+    "neighborhood": "Ginza, Tokyo",
+    "lat": 35.6695,
+    "lng": 139.76398,
+    "types": [
+      "Do"
+    ],
+    "tags": [
+      "teamLab",
+      "Digital art"
+    ],
+    "description": "Universe of Water Particles on the Living Wall is a digital waterfall installation in the GINZA SIX shopping complex.",
+    "website": "https://ginza6.tokyo/art_en/",
+    "transit": "Walk from Ginza Station to GINZA SIX and check the building’s art directory for the installation.",
+    "prices": [
+      {
+        "title": "Public viewing",
         "jpy": 0
       }
     ]
   },
   {
-    "id": "tsukiji",
-    "name": "Tsukiji Outer Market",
-    "japanese": "築地場外市場",
-    "neighborhood": "Tsukiji",
-    "lat": 35.6654,
-    "lng": 139.7707,
+    "id": "teamlab-moonflower-sagaya",
+    "name": "teamLab at MoonFlower Sagaya Ginza",
+    "japanese": "MoonFlower Sagaya 銀座",
+    "neighborhood": "Ginza, Tokyo",
+    "lat": 35.67411,
+    "lng": 139.76728,
     "types": [
-      "Eat"
+      "Do"
     ],
     "tags": [
-      "Street food",
-      "Market"
+      "teamLab",
+      "Digital art",
+      "Dining",
+      "Reservations"
     ],
-    "description": "Explore the narrow lanes of the outer market, where shops sell seafood, kitchen tools, and breakfast from small counters.",
-    "transit": "Walk from Tsukiji Station on the Hibiya Line or Tsukijishijo Station on the Oedo Line.",
-    "notes": "",
-    "images": [
+    "description": "An intimate dinner experience where digital seasonal imagery responds to dishes and tableware.",
+    "website": "https://moonflower-sagaya.com/en/",
+    "transit": "Use exit 5 at Ginza-itchome Station on the Yurakucho Line. The dining room is on the sixth floor at 2-5-19 Ginza.",
+    "notes": "Advance booking is required. The advertised menu centers on Saga beef. Check substitutions directly if needed.",
+    "prices": [
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Tsukiji_Outer_Market.jpg/960px-Tsukiji_Outer_Market.jpg",
-        "credit": "Christophe95 · CC BY-SA 4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Tsukiji_Outer_Market.jpg"
+        "title": "Nine-course dinner",
+        "jpy": 39600,
+        "description": "Per person, tax included."
       }
     ]
   },
   {
-    "id": "shinjuku-gyoen",
-    "name": "Shinjuku Gyoen",
-    "japanese": "新宿御苑",
-    "neighborhood": "Shinjuku",
-    "lat": 35.6852,
-    "lng": 139.7101,
+    "id": "teamlab-fukuoka-castle",
+    "name": "teamLab Digitized Fukuoka Castle Ruins",
+    "japanese": "チームラボ 福岡城跡 光ノ祭",
+    "neighborhood": "Maizuru Park, Fukuoka",
+    "lat": 33.58491,
+    "lng": 130.38349,
+    "types": [
+      "Do"
+    ],
+    "tags": [
+      "teamLab",
+      "Digital art",
+      "Outdoor",
+      "Limited run"
+    ],
+    "description": "An outdoor light exhibition on the stone walls and paths of the Fukuoka Castle ruins.",
+    "website": "https://www.teamlab.art/e/fukuoka-castle/",
+    "transit": "Walk about eight minutes from Akasaka or Ohori Park subway station to the exhibition entrance.",
+    "notes": "Limited run. The published closing date is January 11, 2027.",
+    "prices": [
+      {
+        "title": "Adult weekday admission",
+        "jpy": 2300
+      },
+      {
+        "title": "Adult weekend and holiday admission",
+        "jpy": 2500
+      }
+    ]
+  },
+  {
+    "id": "okinawa-churaumi-aquarium",
+    "name": "Okinawa Churaumi Aquarium",
+    "japanese": "沖縄美ら海水族館",
+    "neighborhood": "Motobu, Okinawa",
+    "lat": 26.694369,
+    "lng": 127.878038,
+    "types": [
+      "Do"
+    ],
+    "tags": [
+      "Aquarium",
+      "Marine life"
+    ],
+    "description": "Ocean Expo Park’s aquarium is home to the Kuroshio Sea tank, with whale sharks, rays and other marine life.",
+    "website": "https://churaumi.okinawa/en/",
+    "transit": "Take a bus from Naha or Naha Airport toward the aquarium. Get off at Kinen Koen-mae or another Ocean Expo Park stop served by your route.",
+    "prices": [
+      {
+        "title": "Adult",
+        "jpy": 2180
+      },
+      {
+        "title": "High-school student",
+        "jpy": 1440
+      },
+      {
+        "title": "Elementary or junior-high student",
+        "jpy": 710
+      },
+      {
+        "title": "Below elementary-school age",
+        "jpy": 0
+      }
+    ],
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Main_tank_of_the_Kuroshio_Sea_in_Okinawa_Churaumi_Aquarium.JPG/960px-Main_tank_of_the_Kuroshio_Sea_in_Okinawa_Churaumi_Aquarium.JPG",
+        "alt": "The Kuroshio Sea tank at Okinawa Churaumi Aquarium",
+        "credit": "そらみみ · CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Main_tank_of_the_Kuroshio_Sea_in_Okinawa_Churaumi_Aquarium.JPG"
+      }
+    ]
+  },
+  {
+    "id": "daikoku-parking-area",
+    "name": "Daikoku Parking Area",
+    "japanese": "大黒パーキングエリア",
+    "neighborhood": "Tsurumi, Yokohama",
+    "lat": 35.46177,
+    "lng": 139.68035,
+    "types": [
+      "Do"
+    ],
+    "tags": [
+      "JDM",
+      "Car meets",
+      "Motorsport"
+    ],
+    "description": "An expressway service area known for informal gatherings of modified Japanese cars and other enthusiast vehicles.",
+    "website": "https://www.shutoko.jp/lang/driving/pa/",
+    "notes": "Goal: catch a JDM car meet. Access is by vehicle from the Bayshore or Daikoku expressway routes. Arrange round-trip transport with a driver or a tour. Meets have no guaranteed schedule and the operator can close the lot."
+  },
+  {
+    "id": "matenro-private-drift-lesson",
+    "name": "Matenro Drift Racing – Private Drifting Lesson",
+    "japanese": "摩天楼ドリフトレーシング",
+    "neighborhood": "Tokyo Station pickup, Tokyo",
+    "lat": 35.68211,
+    "lng": 139.76572,
+    "types": [
+      "Do"
+    ],
+    "tags": [
+      "JDM",
+      "Drifting",
+      "Motorsport",
+      "Reservations"
+    ],
+    "description": "A private, instructor-led drifting lesson in a JDM drift car. The operator advertises a three-hour session plus transport.",
+    "website": "https://matenro-drift-racing.com/products/private-drift-lesson_tokyo-japan",
+    "transit": "Use JR or the Tokyo Metro Marunouchi Line to Tokyo Station for the Marunouchi North Exit pickup. The operator can arrange eligible central Tokyo pickups.",
+    "notes": "The pin is the listed fallback meeting point, not the driving venue. Confirm the pickup location and booking requirements directly with the operator.",
+    "prices": [
+      {
+        "title": "1 participant",
+        "jpy": 199800,
+        "description": "Total for the booking."
+      },
+      {
+        "title": "2 participants",
+        "jpy": 219800,
+        "description": "Total for the booking."
+      },
+      {
+        "title": "3 participants",
+        "jpy": 239800,
+        "description": "Total for the booking."
+      },
+      {
+        "title": "4 participants",
+        "jpy": 259800,
+        "description": "Total for the booking."
+      }
+    ]
+  },
+  {
+    "id": "nara-park",
+    "name": "Nara Park",
+    "japanese": "奈良公園",
+    "neighborhood": "Central Nara",
+    "lat": 34.6851,
+    "lng": 135.8431,
     "types": [
       "Explore"
     ],
     "tags": [
-      "Garden",
-      "Nature"
+      "Deer",
+      "Temples",
+      "Walking"
     ],
-    "description": "Follow the paths between the landscape garden, ornamental ponds, and tree-lined avenues. Allow time for a slow walk through the park.",
-    "transit": "Use Shinjuku-gyoemmae Station on the Marunouchi Line for the Shinjuku Gate.",
-    "notes": "",
-    "images": [
+    "description": "A large park of lawns, woodland and historic sites, with free-roaming deer near Todai-ji and the paths to Kasuga Taisha.",
+    "website": "https://narashikanko.or.jp/en/spot/detail_10089.html",
+    "transit": "Walk about eight minutes from Kintetsu Nara Station to the west edge, or take the Nara Kotsu loop bus from JR Nara Station.",
+    "notes": "The outline is for trip planning. Temples and museums within the area may charge separate admission.",
+    "prices": [
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Pond_in_Shinjuku_Gyoen_National_Garden%2C_May_2017.jpg/960px-Pond_in_Shinjuku_Gyoen_National_Garden%2C_May_2017.jpg",
-        "credit": "Celuici · CC BY-SA 3.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Pond_in_Shinjuku_Gyoen_National_Garden%2C_May_2017.jpg"
+        "title": "Park entry",
+        "jpy": 0
       }
     ],
     "boundary": [
       [
-        35.6897,
-        139.708
+        34.6887,
+        135.8308
       ],
       [
-        35.6884,
-        139.7143
+        34.6911,
+        135.8396
       ],
       [
-        35.6834,
-        139.7153
+        34.6907,
+        135.8581
       ],
       [
-        35.6813,
-        139.7104
+        34.6843,
+        135.8646
       ],
       [
-        35.6833,
-        139.7046
+        34.6768,
+        135.8606
       ],
       [
-        35.6866,
-        139.7052
+        34.6768,
+        135.8482
+      ],
+      [
+        34.68,
+        135.838
+      ],
+      [
+        34.6815,
+        135.8307
       ]
-    ]
-  },
-  {
-    "id": "tokyo-tower",
-    "name": "Tokyo Tower",
-    "japanese": "東京タワー",
-    "neighborhood": "Shibakoen",
-    "lat": 35.6586,
-    "lng": 139.7454,
-    "types": [
-      "Do"
     ],
-    "tags": [
-      "Viewpoint",
-      "Architecture"
-    ],
-    "description": "Look across central Tokyo from the observation deck of the red-and-white broadcasting tower.",
-    "transit": "Walk uphill from Akabanebashi Station on the Oedo Line.",
-    "notes": "",
     "images": [
       {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Tokyo_Tower_at_night.jpg/960px-Tokyo_Tower_at_night.jpg",
-        "credit": "Douglas P Perkins · Public domain",
-        "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_at_night.jpg"
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Nara_park_deer.jpg/960px-Nara_park_deer.jpg",
+        "alt": "A deer in Nara Park",
+        "credit": "Sohant · CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Nara_park_deer.jpg"
       }
     ]
   },
   {
-    "id": "hoshinoya",
-    "name": "HOSHINOYA Tokyo",
-    "japanese": "星のや東京",
-    "neighborhood": "Otemachi",
-    "lat": 35.6873,
-    "lng": 139.7655,
+    "id": "dawn-avatar-robot-cafe",
+    "name": "DAWN Avatar Robot Café",
+    "japanese": "分身ロボットカフェ DAWN ver.β",
+    "neighborhood": "Nihonbashi, Tokyo",
+    "lat": 35.689301,
+    "lng": 139.776048,
     "types": [
-      "Stay",
       "Eat"
     ],
     "tags": [
-      "Ryokan",
-      "Architecture"
+      "Café",
+      "Robotics",
+      "Reservations"
     ],
-    "description": "A city ryokan in Otemachi with tatami rooms and dining on site.",
-    "transit": "Use Otemachi Station and follow signs toward the Otemachi financial district.",
-    "notes": "",
-    "images": []
-  },
-  {
-    "id": "shibuya-crossing",
-    "name": "Shibuya Crossing",
-    "japanese": "渋谷スクランブル交差点",
-    "neighborhood": "Shibuya",
-    "lat": 35.6595,
-    "lng": 139.7005,
-    "types": [
-      "Do"
-    ],
-    "tags": [
-      "Street life",
-      "Photography"
-    ],
-    "description": "Cross with the crowds beneath Shibuya’s illuminated signs, then circle back through the side streets.",
-    "transit": "Leave Shibuya Station through the Hachiko exit.",
-    "notes": "",
-    "images": []
-  },
-  {
-    "id": "ueno",
-    "name": "Ueno Park",
-    "japanese": "上野公園",
-    "neighborhood": "Ueno",
-    "lat": 35.7154,
-    "lng": 139.773,
-    "types": [
-      "Explore"
-    ],
-    "tags": [
-      "Culture",
-      "Nature"
-    ],
-    "description": "A park of museums, shrines, and broad walking paths around Shinobazu Pond.",
-    "transit": "Leave JR Ueno Station through the Park exit.",
-    "notes": "",
-    "images": [],
-    "boundary": [
-      [
-        35.7204,
-        139.7718
-      ],
-      [
-        35.7195,
-        139.777
-      ],
-      [
-        35.7146,
-        139.7766
-      ],
-      [
-        35.7107,
-        139.7746
-      ],
-      [
-        35.7104,
-        139.7698
-      ],
-      [
-        35.7146,
-        139.7691
-      ]
+    "description": "A café where remote pilots operate OriHime avatar robots to greet, serve and talk with guests.",
+    "website": "https://dawn2021.orylab.com/en/",
+    "transit": "Use exit 5 at JR Shin-Nihonbashi Station or walk about four minutes from Kodenmacho Station on the Hibiya Line.",
+    "notes": "Ordinary café admission covers the robot service charge. The OriHime Diner requires advance reservations for at least two. Ask the café about gluten-free pescatarian options before booking.",
+    "prices": [
+      {
+        "title": "Adult café admission",
+        "jpy": 2200,
+        "description": "Food and drink are separate."
+      },
+      {
+        "title": "Child café admission (4–11)",
+        "jpy": 1100
+      },
+      {
+        "title": "Adult OriHime Diner",
+        "jpy": 5500,
+        "description": "Includes admission and a meal."
+      }
     ]
-  },
-  {
-    "id": "kanda",
-    "name": "Kanda Matsuya",
-    "japanese": "神田まつや",
-    "neighborhood": "Kanda",
-    "lat": 35.6968,
-    "lng": 139.7689,
-    "types": [
-      "Eat"
-    ],
-    "tags": [
-      "Soba",
-      "Historic"
-    ],
-    "description": "A traditional soba restaurant in a wooden building near Awajicho.",
-    "transit": "Walk from Awajicho Station on the Marunouchi Line.",
-    "notes": "",
-    "images": []
-  },
-  {
-    "id": "meiji",
-    "name": "Meiji Jingū",
-    "japanese": "明治神宮",
-    "neighborhood": "Harajuku",
-    "lat": 35.6764,
-    "lng": 139.6993,
-    "types": [
-      "Do"
-    ],
-    "tags": [
-      "Shrine",
-      "Nature"
-    ],
-    "description": "A forest approach leads from Harajuku to the shrine courtyard.",
-    "transit": "Start at Harajuku Station or Meiji-jingumae Station.",
-    "notes": "",
-    "images": []
-  },
-  {
-    "id": "hotel-niwa",
-    "name": "Hotel Niwa Tokyo",
-    "japanese": "庭のホテル 東京",
-    "neighborhood": "Suidobashi",
-    "lat": 35.7005,
-    "lng": 139.7563,
-    "types": [
-      "Stay"
-    ],
-    "tags": [
-      "Hotel",
-      "Garden"
-    ],
-    "description": "A courtyard hotel near Suidobashi, within reach of several rail and subway lines.",
-    "transit": "Use the east exit of JR Suidobashi Station.",
-    "notes": "",
-    "images": []
   }
 ]
