@@ -1,0 +1,279 @@
+[
+  {
+    "id": "senso-ji",
+    "name": "Sensō-ji Temple",
+    "japanese": "浅草寺",
+    "neighborhood": "Asakusa",
+    "lat": 35.7148,
+    "lng": 139.7967,
+    "types": [
+      "Do"
+    ],
+    "tags": [
+      "Culture",
+      "Temple"
+    ],
+    "description": "Enter through Kaminarimon and walk the length of Nakamise to the main hall. After dusk the temple grounds take on a different character as the storefronts close and the pagoda lights up.",
+    "transit": "Take the Ginza or Asakusa Line to Asakusa Station, then walk toward Kaminarimon.",
+    "notes": "Consider an evening visit for photos.",
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Sensoji_at_night.JPG/960px-Sensoji_at_night.JPG",
+        "credit": "Kakidai · CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Sensoji_at_night.JPG"
+      },
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Hozo_Gate_and_5-Storeyed_Pagoda%2C_Asakusa%2C_Tokyo_-_panoramio.jpg/960px-Hozo_Gate_and_5-Storeyed_Pagoda%2C_Asakusa%2C_Tokyo_-_panoramio.jpg",
+        "credit": "Photo credits & license",
+        "source": "https://commons.wikimedia.org/wiki/File:Hozo_Gate_and_5-Storeyed_Pagoda%2C_Asakusa%2C_Tokyo_-_panoramio.jpg"
+      }
+    ],
+    "price": {
+      "label": "Temple grounds",
+      "jpy": 0,
+      "usd": 0
+    }
+  },
+  {
+    "id": "tsukiji",
+    "name": "Tsukiji Outer Market",
+    "japanese": "築地場外市場",
+    "neighborhood": "Tsukiji",
+    "lat": 35.6654,
+    "lng": 139.7707,
+    "types": [
+      "Eat"
+    ],
+    "tags": [
+      "Street food",
+      "Market"
+    ],
+    "description": "Explore the narrow lanes of the outer market, where shops sell seafood, kitchen tools, and breakfast from small counters.",
+    "transit": "Walk from Tsukiji Station on the Hibiya Line or Tsukijishijo Station on the Oedo Line.",
+    "notes": "",
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Tsukiji_Outer_Market.jpg/960px-Tsukiji_Outer_Market.jpg",
+        "credit": "Christophe95 · CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Tsukiji_Outer_Market.jpg"
+      }
+    ]
+  },
+  {
+    "id": "shinjuku-gyoen",
+    "name": "Shinjuku Gyoen",
+    "japanese": "新宿御苑",
+    "neighborhood": "Shinjuku",
+    "lat": 35.6852,
+    "lng": 139.7101,
+    "types": [
+      "Explore"
+    ],
+    "tags": [
+      "Garden",
+      "Nature"
+    ],
+    "description": "Follow the paths between the landscape garden, ornamental ponds, and tree-lined avenues. Allow time for a slow walk through the park.",
+    "transit": "Use Shinjuku-gyoemmae Station on the Marunouchi Line for the Shinjuku Gate.",
+    "notes": "",
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Pond_in_Shinjuku_Gyoen_National_Garden%2C_May_2017.jpg/960px-Pond_in_Shinjuku_Gyoen_National_Garden%2C_May_2017.jpg",
+        "credit": "Celuici · CC BY-SA 3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Pond_in_Shinjuku_Gyoen_National_Garden%2C_May_2017.jpg"
+      }
+    ],
+    "boundary": [
+      [
+        35.6897,
+        139.708
+      ],
+      [
+        35.6884,
+        139.7143
+      ],
+      [
+        35.6834,
+        139.7153
+      ],
+      [
+        35.6813,
+        139.7104
+      ],
+      [
+        35.6833,
+        139.7046
+      ],
+      [
+        35.6866,
+        139.7052
+      ]
+    ]
+  },
+  {
+    "id": "tokyo-tower",
+    "name": "Tokyo Tower",
+    "japanese": "東京タワー",
+    "neighborhood": "Shibakoen",
+    "lat": 35.6586,
+    "lng": 139.7454,
+    "types": [
+      "Do"
+    ],
+    "tags": [
+      "Viewpoint",
+      "Architecture"
+    ],
+    "description": "Look across central Tokyo from the observation deck of the red-and-white broadcasting tower.",
+    "transit": "Walk uphill from Akabanebashi Station on the Oedo Line.",
+    "notes": "",
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Tokyo_Tower_at_night.jpg/960px-Tokyo_Tower_at_night.jpg",
+        "credit": "Douglas P Perkins · Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_at_night.jpg"
+      }
+    ]
+  },
+  {
+    "id": "hoshinoya",
+    "name": "HOSHINOYA Tokyo",
+    "japanese": "星のや東京",
+    "neighborhood": "Otemachi",
+    "lat": 35.6873,
+    "lng": 139.7655,
+    "types": [
+      "Stay",
+      "Eat"
+    ],
+    "tags": [
+      "Ryokan",
+      "Architecture"
+    ],
+    "description": "A city ryokan in Otemachi with tatami rooms and dining on site.",
+    "transit": "Use Otemachi Station and follow signs toward the Otemachi financial district.",
+    "notes": "",
+    "images": []
+  },
+  {
+    "id": "shibuya-crossing",
+    "name": "Shibuya Crossing",
+    "japanese": "渋谷スクランブル交差点",
+    "neighborhood": "Shibuya",
+    "lat": 35.6595,
+    "lng": 139.7005,
+    "types": [
+      "Do"
+    ],
+    "tags": [
+      "Street life",
+      "Photography"
+    ],
+    "description": "Cross with the crowds beneath Shibuya’s illuminated signs, then circle back through the side streets.",
+    "transit": "Leave Shibuya Station through the Hachiko exit.",
+    "notes": "",
+    "images": []
+  },
+  {
+    "id": "ueno",
+    "name": "Ueno Park",
+    "japanese": "上野公園",
+    "neighborhood": "Ueno",
+    "lat": 35.7154,
+    "lng": 139.773,
+    "types": [
+      "Explore"
+    ],
+    "tags": [
+      "Culture",
+      "Nature"
+    ],
+    "description": "A park of museums, shrines, and broad walking paths around Shinobazu Pond.",
+    "transit": "Leave JR Ueno Station through the Park exit.",
+    "notes": "",
+    "images": [],
+    "boundary": [
+      [
+        35.7204,
+        139.7718
+      ],
+      [
+        35.7195,
+        139.777
+      ],
+      [
+        35.7146,
+        139.7766
+      ],
+      [
+        35.7107,
+        139.7746
+      ],
+      [
+        35.7104,
+        139.7698
+      ],
+      [
+        35.7146,
+        139.7691
+      ]
+    ]
+  },
+  {
+    "id": "kanda",
+    "name": "Kanda Matsuya",
+    "japanese": "神田まつや",
+    "neighborhood": "Kanda",
+    "lat": 35.6968,
+    "lng": 139.7689,
+    "types": [
+      "Eat"
+    ],
+    "tags": [
+      "Soba",
+      "Historic"
+    ],
+    "description": "A traditional soba restaurant in a wooden building near Awajicho.",
+    "transit": "Walk from Awajicho Station on the Marunouchi Line.",
+    "notes": "",
+    "images": []
+  },
+  {
+    "id": "meiji",
+    "name": "Meiji Jingū",
+    "japanese": "明治神宮",
+    "neighborhood": "Harajuku",
+    "lat": 35.6764,
+    "lng": 139.6993,
+    "types": [
+      "Do"
+    ],
+    "tags": [
+      "Shrine",
+      "Nature"
+    ],
+    "description": "A forest approach leads from Harajuku to the shrine courtyard.",
+    "transit": "Start at Harajuku Station or Meiji-jingumae Station.",
+    "notes": "",
+    "images": []
+  },
+  {
+    "id": "hotel-niwa",
+    "name": "Hotel Niwa Tokyo",
+    "japanese": "庭のホテル 東京",
+    "neighborhood": "Suidobashi",
+    "lat": 35.7005,
+    "lng": 139.7563,
+    "types": [
+      "Stay"
+    ],
+    "tags": [
+      "Hotel",
+      "Garden"
+    ],
+    "description": "A courtyard hotel near Suidobashi, within reach of several rail and subway lines.",
+    "transit": "Use the east exit of JR Suidobashi Station.",
+    "notes": "",
+    "images": []
+  }
+]

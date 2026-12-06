@@ -1,0 +1,56 @@
+# Tabi Atlas
+
+A React trip map for Japan 2027. Ten sample places in Tokyo demonstrate point markers, area boundaries, photos, transit directions and overlapping types.
+
+## Run locally
+
+Use Node 22 and npm. Run `npm ci`, then `npm run dev`. Open the URL Vite prints. Run `npm run build` for a production build in `dist/` or `npm run preview` to serve that build locally.
+
+## Map providers
+
+The default preview uses Leaflet with OpenStreetMap tiles. A simplified central Tokyo orientation map sits below the tiles if the network is unavailable. Online tiles supply street-level detail. Wikimedia supplies the sample photos. Cards show the Japanese place name when a photo is unavailable.
+
+To use Google Maps, enable Maps JavaScript API and billing in your Google Cloud project. Create a browser key, restrict it to Maps JavaScript API and the HTTP referrers for your local development and published sites. For example, allow `http://127.0.0.1:5173/*` and `https://YOUR-USER.github.io/*`. Set quotas appropriate to your budget. Copy `.env.example` to `.env.local`, set `VITE_GOOGLE_MAPS_API_KEY`, then restart Vite or rebuild. Browser keys appear in the served JavaScript by design.
+
+[Google Maps setup](https://developers.google.com/maps/documentation/javascript/get-api-key) · [Pricing](https://developers.google.com/maps/billing-and-pricing/pricing)
+
+## Publish on GitHub Pages
+
+1. Place this project in a public GitHub repository with a `main` branch.
+2. In **Settings → Pages → Build and deployment**, select **GitHub Actions**.
+3. To deploy with Google Maps, set the repository Actions secret `VITE_GOOGLE_MAPS_API_KEY`. An empty key selects OpenStreetMap.
+4. Push to `main` or run **Deploy trip atlas** under Actions. The job reports the published URL. The build uses relative asset URLs so a repository subpath works.
+
+The deployed data and notes are public. Keep accommodation booking references and personal details elsewhere.
+
+## Add or edit a place
+
+Edit `src/data/places.json`. Array order sets the default list order. The first image is the card cover. Adding tags automatically adds them to the filter menu. Each place has a stable ID that future votes and routes can reference.
+
+| Field | Format |
+| --- | --- |
+| id, name, neighborhood, description | Nonempty strings. Use a unique, stable slug for the ID. |
+| lat, lng | Numeric latitude and longitude. For an area, pick a label position inside its boundary. |
+| types | One or more of Do, Eat, Stay, Explore. The first type sets a point’s color. |
+| tags | Array of strings. Reuse an existing tag when possible. |
+| japanese, notes, transit | Optional strings. Keep group notes in the JSON. |
+| images | Optional array of objects with url, alt, credit and source. Credit and source appear in the modal. Local images can live in public/photos with relative URLs such as ./photos/temple.jpg. |
+| boundary | Required for Explore. Supply at least three perimeter vertices in order as [latitude, longitude]. The sample park outlines are approximate. |
+| price | Optional object with label, jpy and usd. Store numeric amounts for the same admission, meal, or room basis. USD is a planning estimate entered with the record. |
+
+A prompt for routine updates:
+
+> Add the following places to src/data/places.json. Preserve existing IDs and records, reuse types and tags, verify coordinates and transit access, and include photo sources and license credits. Supply an ordered boundary for each Explore area. Leave uncertain prices out. Run npm run check:data.
+
+Type, Tags and search must all match. Selected terms inside Type or Tags match any term. Search covers names, Japanese names, neighborhoods, tags and types, ignoring Latin accents. Suggestions cover the full filtered collection and move the map to the chosen place. The sidebar responds to the current map bounds, including partially visible polygons. On mobile, the Places button switches between the viewport’s list and map.
+
+## Project layout
+
+- `src/main.jsx` contains the filters, cards and detail dialog.
+- `src/MapPanel.jsx` connects React to the map controls.
+- `src/mapEngines.js` handles Google Maps and Leaflet.
+- `src/places.js` handles filtering and viewport geometry.
+- `src/style.css` contains the responsive Tokyo Night theme.
+- `public/vendor/` contains the keyless map engine and its license.
+
+Group submissions, voting and route planning can use the stable POI IDs in a later version. For a small group, proposed JSON changes through GitHub pull requests provide a reviewable submission path.

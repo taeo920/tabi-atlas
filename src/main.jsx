@@ -1,0 +1,425 @@
+import React, { useEffect, useRef, useState } from "react";
+import { createRoot } from "react-dom/client";
+import {
+  ArrowDownUp,
+  ArrowUpRight,
+  BedDouble,
+  CalendarDays,
+  Camera,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Compass,
+  List,
+  Map as MapIcon,
+  MapPin,
+  Search,
+  Tag,
+  Trees,
+  Utensils,
+  X,
+} from "lucide-react";
+import MapPanel from "./MapPanel";
+import places from "./data/places.json";
+import { colors, inView, matches, types } from "./places";
+import "./style.css";
+
+const icons = { Do: Camera, Eat: Utensils, Stay: BedDouble, Explore: Trees };
+const allTags = [...new Set(places.flatMap((p) => p.tags))].sort();
+function toggle(current, value) {
+  return current.includes(value)
+    ? current.filter((v) => v !== value)
+    : [...current, value];
+}
+
+function Photo({ place, index = 0 }) {
+  const [failed, setFailed] = useState(false);
+  const image = place.images?.[index];
+  return (
+    <div className={"photo photo-" + place.types[0].toLowerCase()}>
+      <span aria-hidden="true" className="photo-print">
+        {place.japanese || place.name}
+      </span>
+      {image && !failed && (
+        <img
+          src={image.url}
+          alt={image.alt || place.name}
+          onError={() => setFailed(true)}
+          loading="lazy"
+        />
+      )}
+    </div>
+  );
+}
+function TypeLabel({ type }) {
+  const Icon = icons[type];
+  return (
+    <span className="type-label" style={{ color: colors[type] }}>
+      <Icon size={12} />
+      {type}
+    </span>
+  );
+}
+function PlaceCard({ place, onOpen }) {
+  return (
+    <button className="place-card" onClick={() => onOpen(place)}>
+      <Photo place={place} />
+      <div className="card-copy">
+        <div className="type-line">
+          {place.types.map((t) => (
+            <TypeLabel key={t} type={t} />
+          ))}
+        </div>
+        <h3>{place.name}</h3>
+        <div className="area">
+          <MapPin size={12} />
+          {place.neighborhood}
+        </div>
+        <div className="chips">
+          {place.tags.map((tag) => (
+            <span key={tag}>{tag}</span>
+          ))}
+        </div>
+      </div>
+      <ChevronRight className="card-arrow" size={15} />
+    </button>
+  );
+}
+function Detail({ place: p, onClose }) {
+  const ref = useRef(null),
+    [index, setIndex] = useState(0);
+  const images = p.images || [],
+    image = images[index];
+  useEffect(() => {
+    const d = ref.current;
+    d.showModal();
+    return () => d.close();
+  }, []);
+  return (
+    <dialog
+      ref={ref}
+      aria-labelledby="place-title"
+      onCancel={onClose}
+      onClick={(e) => {
+        if (e.target === ref.current) onClose();
+      }}
+    >
+      <article className="detail">
+        <div className="detail-photo">
+          <Photo place={p} key={index} index={index} />
+          <button
+            className="close"
+            autoFocus
+            onClick={onClose}
+            aria-label="Close place"
+          >
+            <X size={20} />
+          </button>
+          {images.length > 1 && (
+            <div className="carousel">
+              <button
+                aria-label="Previous image"
+                onClick={() =>
+                  setIndex((index + images.length - 1) % images.length)
+                }
+              >
+                <ChevronLeft />
+              </button>
+              <span>
+                {index + 1} / {images.length}
+              </span>
+              <button
+                aria-label="Next image"
+                onClick={() => setIndex((index + 1) % images.length)}
+              >
+                <ChevronRight />
+              </button>
+            </div>
+          )}
+        </div>
+        <div className="detail-copy">
+          <div className="type-line">
+            {p.types.map((t) => (
+              <TypeLabel key={t} type={t} />
+            ))}
+          </div>
+          <h2 id="place-title">{p.name}</h2>
+          <div className="area">
+            <MapPin size={14} />
+            {p.neighborhood} · {p.japanese}
+          </div>
+          <div className="chips">
+            {p.tags.map((t) => (
+              <span key={t}>{t}</span>
+            ))}
+          </div>
+          <p>{p.description}</p>
+          <h3>Trip notes</h3>
+          <p>{p.notes || "No notes yet."}</p>
+          {p.price && (
+            <>
+              <h3>Pricing</h3>
+              <p>
+                {p.price.label} ·{" "}
+                {new Intl.NumberFormat("en-US", {
+                  style: "currency",
+                  currency: "JPY",
+                }).format(p.price.jpy)}{" "}
+                JPY / ${p.price.usd.toFixed(2)} USD
+              </p>
+            </>
+          )}
+          {p.transit && (
+            <>
+              <h3>Public transportation</h3>
+              <p>{p.transit}</p>
+              <a
+                href={
+                  "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=" +
+                  encodeURIComponent(p.lat + "," + p.lng)
+                }
+                target="_blank"
+                rel="noreferrer"
+              >
+                Get transit directions <ArrowUpRight size={15} />
+              </a>
+            </>
+          )}
+          {image?.source && (
+            <footer>
+              <a href={image.source} target="_blank" rel="noreferrer">
+                {image.credit || "Photo source"}
+              </a>
+            </footer>
+          )}
+        </div>
+      </article>
+    </dialog>
+  );
+}
+function App() {
+  const [selectedTypes, setTypes] = useState([]),
+    [tags, setTags] = useState([]),
+    [query, setQuery] = useState("");
+  const [bounds, setBounds] = useState(null),
+    [selected, setSelected] = useState(null),
+    [focus, setFocus] = useState(null);
+  const [panel, setPanel] = useState(""),
+    [sort, setSort] = useState(false),
+    [mobileMap, setMobileMap] = useState(true);
+  const toolbar = useRef(null),
+    search = useRef(null);
+  const filtered = React.useMemo(
+    () => places.filter((p) => matches(p, selectedTypes, tags, query)),
+    [selectedTypes, tags, query]
+  );
+  let visible = filtered.filter((p) => inView(p, bounds));
+  if (sort) visible.sort((a, b) => a.name.localeCompare(b.name));
+  const active = Boolean(query || tags.length || selectedTypes.length);
+  function clear() {
+    setTypes([]);
+    setTags([]);
+    setQuery("");
+    setPanel("");
+  }
+  useEffect(() => {
+    function outside(e) {
+      if (!toolbar.current.contains(e.target)) setPanel("");
+    }
+    function shortcut(e) {
+      if (e.key === "Escape") setPanel("");
+    }
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", shortcut);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", shortcut);
+    };
+  }, []);
+  function pick(p) {
+    setQuery(p.name);
+    setPanel("");
+    setFocus({ place: p });
+    setMobileMap(true);
+    search.current.blur();
+  }
+  return (
+    <main>
+      <header>
+        <div className="brand">
+          <div className="crest" aria-hidden="true">
+            旅
+          </div>
+          <h1>
+            Tabi <em>Atlas</em>
+          </h1>
+          <span className="brand-rule" />
+          <span className="subtitle">Japan trip planner</span>
+        </div>
+        <div className="year">
+          <CalendarDays size={14} /> Japan 2027
+        </div>
+      </header>
+      <section aria-label="Filter places" className="toolbar" ref={toolbar}>
+        <div className="search-wrap">
+          <Search size={17} />
+          <input
+            ref={search}
+            aria-label="Search places, areas, or tags"
+            placeholder="Search places, areas, or tags…"
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setPanel("search");
+            }}
+            onFocus={() => setPanel("search")}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowDown") {
+                e.preventDefault();
+                toolbar.current.querySelector(".suggestions button")?.focus();
+              }
+              if (e.key === "Enter" && filtered.length === 1) pick(filtered[0]);
+            }}
+          />
+          {query && (
+            <button
+              aria-label="Clear search"
+              onClick={() => {
+                setQuery("");
+                search.current.focus();
+              }}
+            >
+              <X size={14} />
+            </button>
+          )}
+          {panel === "search" && query.trim() && (
+            <div
+              className="popover suggestions"
+              onBlur={(e) => {
+                if (!e.currentTarget.parentElement.contains(e.relatedTarget))
+                  setPanel("");
+              }}
+            >
+              {filtered.slice(0, 7).map((p) => (
+                <button key={p.id} onClick={() => pick(p)}>
+                  <MapPin size={14} />
+                  {p.name}
+                  <small>{p.neighborhood}</small>
+                </button>
+              ))}
+              {!filtered.length && <p>No matching places</p>}
+            </div>
+          )}
+        </div>
+        <div className="filter-row">
+          <span className="filter-label">Type</span>
+          <div className="types">
+            {types.map((type) => {
+              const Icon = icons[type];
+              return (
+                <button
+                  key={type}
+                  style={{ "--accent": colors[type] }}
+                  aria-pressed={selectedTypes.includes(type)}
+                  onClick={() => setTypes(toggle(selectedTypes, type))}
+                >
+                  <Icon size={15} />
+                  {type}
+                </button>
+              );
+            })}
+          </div>
+          <div className="tag-wrap">
+            <button
+              className="tag-button"
+              aria-expanded={panel === "tags"}
+              onClick={() => setPanel(panel === "tags" ? "" : "tags")}
+            >
+              <Tag size={15} />
+              Tags{tags.length > 0 && " (" + tags.length + ")"}
+              <ChevronDown size={13} />
+            </button>
+            {panel === "tags" && (
+              <div className="popover tag-options">
+                {allTags.map((t) => (
+                  <label key={t}>
+                    <input
+                      type="checkbox"
+                      checked={tags.includes(t)}
+                      onChange={() => setTags(toggle(tags, t))}
+                    />
+                    {t}
+                  </label>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+        {active && (
+          <button className="reset" onClick={clear}>
+            Clear filters
+          </button>
+        )}
+      </section>
+      <div className="workspace">
+        <aside className={mobileMap ? "" : "mobile-on"}>
+          <div className="list-head">
+            <div>
+              <div className="eyebrow">
+                <i /> In map view
+              </div>
+              <h2>
+                Places <span>{visible.length}</span>
+              </h2>
+            </div>
+            <button
+              className="sort"
+              aria-label="Sort places alphabetically"
+              aria-pressed={sort}
+              title={sort ? "Restore collection order" : "Sort A–Z"}
+              onClick={() => setSort(!sort)}
+            >
+              <ArrowDownUp size={16} />
+              {sort ? "A–Z" : "Sort"}
+            </button>
+          </div>
+          <div className="cards">
+            {visible.map((p) => (
+              <PlaceCard place={p} onOpen={setSelected} key={p.id} />
+            ))}
+            {!visible.length && (
+              <div className="empty">
+                <Compass />
+                <h3>No places in view</h3>
+                <p>Move the map or adjust your filters.</p>
+                {active && <button onClick={clear}>Clear filters</button>}
+              </div>
+            )}
+          </div>
+        </aside>
+        <MapPanel
+          places={filtered}
+          onBounds={setBounds}
+          onOpen={setSelected}
+          focus={focus}
+          visible={mobileMap}
+        />
+      </div>
+      <button
+        className="mobile-switch"
+        onClick={() => setMobileMap(!mobileMap)}
+      >
+        {mobileMap ? <List size={16} /> : <MapIcon size={16} />}{" "}
+        {mobileMap ? "Places (" + visible.length + ")" : "Show map"}
+      </button>
+      {selected && (
+        <Detail
+          place={selected}
+          key={selected.id}
+          onClose={() => setSelected(null)}
+        />
+      )}
+    </main>
+  );
+}
+createRoot(document.getElementById("root")).render(<App />);
