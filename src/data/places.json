@@ -28,11 +28,12 @@
         "source": "https://commons.wikimedia.org/wiki/File:Hozo_Gate_and_5-Storeyed_Pagoda%2C_Asakusa%2C_Tokyo_-_panoramio.jpg"
       }
     ],
-    "price": {
-      "label": "Temple grounds",
-      "jpy": 0,
-      "usd": 0
-    }
+    "prices": [
+      {
+        "title": "Temple grounds",
+        "jpy": 0
+      }
+    ]
   },
   {
     "id": "tsukiji",

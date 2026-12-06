@@ -37,7 +37,19 @@ Edit `src/data/places.json`. Array order sets the default list order. The first 
 | website | Optional absolute HTTP or HTTPS URL. The place modal shows a Visit website link when provided. |
 | images | Optional array of objects with url, alt, credit and source. Credit and source appear in the modal. Local images can live in public/photos with relative URLs such as ./photos/temple.jpg. |
 | boundary | Required for Explore. Supply at least three perimeter vertices in order as [latitude, longitude]. The sample park outlines are approximate. |
-| price | Optional object with label, jpy and usd. Store numeric amounts for the same admission, meal, or room basis. USD is a planning estimate entered with the record. |
+| prices | Optional array of price objects in display order. Each entry needs a nonnegative numeric `jpy` amount and can include a `title` and `description`. Omit the field or use an empty array to hide Pricing. |
+
+For example, a place can have two ticket options:
+
+```json
+"prices": [
+  { "title": "General admission", "jpy": 2500 },
+  { "title": "VIP ticket", "description": "Includes early entry", "jpy": 6000 }
+]
+```
+
+Existing records with a single `price` object still work. Use `prices` for new records.
+The app calculates approximate USD amounts at runtime using `jpyPerUsd` in `src/config.js`. Update that setting to refresh the rate for every place.
 
 A prompt for routine updates:
 

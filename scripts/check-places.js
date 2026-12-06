@@ -14,6 +14,22 @@ function validPoint(lat, lng) {
     Math.abs(lng) <= 180
   );
 }
+function validatePrice(price, label) {
+  assert(
+    price && typeof price === "object" && !Array.isArray(price),
+    label + " must be an object"
+  );
+  assert(
+    Number.isFinite(price.jpy) && price.jpy >= 0,
+    label + " needs a nonnegative numeric JPY amount"
+  );
+  for (const field of ["title", "description"]) {
+    assert(
+      price[field] === undefined || typeof price[field] === "string",
+      label + " needs a string " + field + " when provided"
+    );
+  }
+}
 for (const [i, p] of places.entries()) {
   const label = p.id || "Record " + (i + 1);
   for (const field of ["id", "name", "neighborhood", "description"])
@@ -58,11 +74,14 @@ for (const [i, p] of places.entries()) {
         ),
       label + " has an invalid image"
     );
-  if (p.price)
-    assert(
-      typeof p.price.label === "string" &&
-        [p.price.jpy, p.price.usd].every((n) => Number.isFinite(n) && n >= 0),
-      label + " needs a price label and numeric JPY and USD amounts"
+  if (p.prices !== undefined) {
+    assert(Array.isArray(p.prices), label + " needs a prices array");
+    p.prices.forEach((price, index) =>
+      validatePrice(price, label + " price " + (index + 1))
     );
+  } else if (p.price) {
+    validatePrice(p.price, label + " price");
+    assert(typeof p.price.label === "string", label + " needs a price label");
+  }
 }
 console.log("Validated " + places.length + " places.");

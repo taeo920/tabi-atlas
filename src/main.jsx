@@ -20,12 +20,21 @@ import {
   X,
 } from "lucide-react";
 import MapPanel from "./MapPanel";
+import { jpyPerUsd } from "./config";
 import places from "./data/places.json";
 import { colors, inView, matches, types } from "./places";
 import "./style.css";
 
 const icons = { Do: Camera, Eat: Utensils, Stay: BedDouble, Explore: Trees };
 const allTags = [...new Set(places.flatMap((p) => p.tags))].sort();
+const yen = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "JPY",
+});
+const dollars = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+});
 function toggle(current, value) {
   return current.includes(value)
     ? current.filter((v) => v !== value)
@@ -92,6 +101,8 @@ function Detail({ place: p, onClose }) {
     image = images[index];
   const notes = p.notes?.trim();
   const website = p.website?.trim();
+  const prices =
+    p.prices ?? (p.price ? [{ ...p.price, title: p.price.label }] : []);
   useEffect(() => {
     const d = ref.current;
     d.showModal();
@@ -167,17 +178,25 @@ function Detail({ place: p, onClose }) {
               <p>{notes}</p>
             </>
           )}
-          {p.price && (
+          {prices.length > 0 && (
             <>
               <h3>Pricing</h3>
-              <p>
-                {p.price.label} ·{" "}
-                {new Intl.NumberFormat("en-US", {
-                  style: "currency",
-                  currency: "JPY",
-                }).format(p.price.jpy)}{" "}
-                JPY / ${p.price.usd.toFixed(2)} USD
-              </p>
+              <ul className="price-list">
+                {prices.map(({ title, description, jpy }, index) => (
+                  <li key={index}>
+                    <p>
+                      {title?.trim() && (
+                        <>
+                          <strong>{title.trim()}</strong> ·{" "}
+                        </>
+                      )}
+                      {yen.format(jpy)} JPY / ≈{dollars.format(jpy / jpyPerUsd)}{" "}
+                      USD
+                    </p>
+                    {description?.trim() && <p>{description.trim()}</p>}
+                  </li>
+                ))}
+              </ul>
             </>
           )}
           {p.transit && (

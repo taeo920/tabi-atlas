@@ -629,6 +629,14 @@ dialog::backdrop {
   line-height: 1.6;
   margin: 8px 0;
 }
+.price-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.price-list li + li {
+  border-top: 1px solid var(--line);
+}
 .detail-copy a {
   font-size: 13px;
   display: inline-flex;
