@@ -23,17 +23,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - uses: actions/cache@v4
-        id: rail-cache
-        with:
-          path: public/rail
-          key: japan-rail-${{ hashFiles('scripts/build-rail-data.sh', 'scripts/rail-geojson.py') }}
-      - if: steps.rail-cache.outputs.cache-hit != 'true'
-        name: Build Japan rail layers
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y osmium-tool
-          bash scripts/build-rail-data.sh
       - run: npm run build
         env:
           VITE_GOOGLE_MAPS_API_KEY: ${{ secrets.VITE_GOOGLE_MAPS_API_KEY }}

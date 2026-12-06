@@ -24,7 +24,7 @@ Toggle the layers on the map. They start off on a fresh link. Each layer loads w
 | Major rail | Blue | Conventional rail ways tagged as main lines. Zoom level 7 and closer. |
 | Minor rail | Amber | Other mapped rail, including branches and urban rail. Zoom level 10 and closer. |
 
-The GitHub Pages workflow processes the [Geofabrik Japan extract](https://download.geofabrik.de/asia/japan.html) and caches the resulting GeoJSON. For local use, install Osmium and Python 3, then run `bash scripts/build-rail-data.sh`. Pass a local Japan `.osm.pbf` as the first argument to reuse an extract. Generated data lives in `public/rail/` and uses the [OpenStreetMap ODbL](https://www.openstreetmap.org/copyright).
+The three rail GeoJSON files in `public/rail/` come from the [Geofabrik Japan extract](https://download.geofabrik.de/asia/japan.html) and are available under the [Open Database License](https://www.openstreetmap.org/copyright). Local development and GitHub Pages both use these checked-in files. To refresh them, install Osmium and Python 3, run `bash scripts/build-rail-data.sh`, and commit the updated GeoJSON. You can pass a local Japan `.osm.pbf` as the first argument to reuse an extract.
 
 ## Publish on GitHub Pages
 
