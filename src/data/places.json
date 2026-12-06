@@ -779,34 +779,6 @@
     }
   },
   {
-    "id": "teamlab-future-park-okinawa",
-    "name": "teamLab Future Park Okinawa",
-    "japanese": "チームラボ 学ぶ！未来の遊園地 沖縄",
-    "neighborhood": "Omoromachi, Naha",
-    "lat": 26.22291,
-    "lng": 127.69757,
-    "types": [
-      "Do"
-    ],
-    "tags": [
-      "teamLab",
-      "Digital art"
-    ],
-    "description": "Interactive digital play and collaborative art installations on the third floor of T Galleria Okinawa.",
-    "website": "https://www.teamlab.art/e/futurepark-okinawa/",
-    "transit": "Take the Yui Rail to Omoromachi Station. T Galleria Okinawa is next to the station.",
-    "prices": [
-      {
-        "title": "Adult admission",
-        "jpy": 2000
-      }
-    ],
-    "hours": {
-      "summary": "10:00–20:00, with last entry at 19:00. Closed on the third Thursday of each month.",
-      "source": "https://www.teamlab.art/e/futurepark-okinawa/"
-    }
-  },
-  {
     "id": "teamlab-ruins-and-heritage",
     "name": "teamLab Ruins and Heritage: Rinkan Spa & Tea Ceremony",
     "japanese": "チームラボ 廃墟と遺跡",
@@ -838,54 +810,6 @@
     "hours": {
       "summary": "Art exhibition 11:00–22:00. The bathhouse ruins artwork is viewable after sunset. Check the official listing for tea and sauna times.",
       "source": "https://www.teamlab.art/e/mifuneyamarakuen-sauna/"
-    }
-  },
-  {
-    "id": "okinawa-churaumi-aquarium",
-    "name": "Okinawa Churaumi Aquarium",
-    "japanese": "沖縄美ら海水族館",
-    "neighborhood": "Motobu, Okinawa",
-    "lat": 26.694369,
-    "lng": 127.878038,
-    "types": [
-      "Do"
-    ],
-    "tags": [
-      "Aquarium",
-      "Marine life"
-    ],
-    "description": "Ocean Expo Park’s aquarium is home to the Kuroshio Sea tank, with whale sharks, rays and other marine life.",
-    "website": "https://churaumi.okinawa/en/",
-    "transit": "Take a bus from Naha or Naha Airport toward the aquarium. Get off at Kinen Koen-mae or another Ocean Expo Park stop served by your route.",
-    "prices": [
-      {
-        "title": "Adult",
-        "jpy": 2180
-      },
-      {
-        "title": "High-school student",
-        "jpy": 1440
-      },
-      {
-        "title": "Elementary or junior-high student",
-        "jpy": 710
-      },
-      {
-        "title": "Below elementary-school age",
-        "jpy": 0
-      }
-    ],
-    "images": [
-      {
-        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Main_tank_of_the_Kuroshio_Sea_in_Okinawa_Churaumi_Aquarium.JPG/960px-Main_tank_of_the_Kuroshio_Sea_in_Okinawa_Churaumi_Aquarium.JPG",
-        "alt": "The Kuroshio Sea tank at Okinawa Churaumi Aquarium",
-        "credit": "そらみみ · CC BY-SA 4.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Main_tank_of_the_Kuroshio_Sea_in_Okinawa_Churaumi_Aquarium.JPG"
-      }
-    ],
-    "hours": {
-      "summary": "Usually 08:30–18:30, with last entry at 17:30. Extended hours apply on select peak-season dates.",
-      "source": "https://churaumi.okinawa/en/guide/hour/"
     }
   },
   {
