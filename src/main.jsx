@@ -24,6 +24,7 @@ import MapPanel from "./MapPanel";
 import { jpyPerUsd } from "./config";
 import places from "./data/places.json";
 import { colors, inView, matches, overviewBounds, types } from "./places";
+import { readView, writeView } from "./viewUrl";
 import "./style.css";
 
 const icons = { Do: Camera, Eat: Utensils, Stay: BedDouble, Explore: Trees };
@@ -126,7 +127,10 @@ function Detail({ place: p, onClose, onZoom }) {
     <dialog
       ref={ref}
       aria-labelledby="place-title"
-      onCancel={onClose}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
       onClick={(e) => {
         if (e.target === ref.current) onClose();
       }}
@@ -260,11 +264,12 @@ function Detail({ place: p, onClose, onZoom }) {
   );
 }
 function App() {
-  const [selectedTypes, setTypes] = useState([]),
-    [tags, setTags] = useState([]),
-    [query, setQuery] = useState("");
+  const [view, setView] = useState(() =>
+    readView(window.location.search, types, allTags, places)
+  );
+  const { selectedTypes, tags, query, placeId, selectedRail } = view;
+  const selected = places.find((place) => place.id === placeId);
   const [bounds, setBounds] = useState(null),
-    [selected, setSelected] = useState(null),
     [focus, setFocus] = useState(null);
   const [hoveredId, setHoveredId] = useState(null);
   const [focusedCardId, setFocusedCardId] = useState(null);
@@ -283,10 +288,30 @@ function App() {
     visible.some((p) => p.id === id)
   );
   const active = Boolean(query || tags.length || selectedTypes.length);
+  function updateView(changes, push = false) {
+    const next = { ...view, ...changes };
+    const url = writeView(new URL(window.location.href), next);
+    if (url.href !== window.location.href) {
+      if (push) {
+        window.history.pushState({ tabiAtlasPlaceOpen: true }, "", url);
+      } else {
+        window.history.replaceState(window.history.state, "", url);
+      }
+    }
+    setView(next);
+  }
+  function openPlace(place) {
+    updateView({ placeId: place.id }, true);
+  }
+  function closePlace() {
+    if (window.history.state?.tabiAtlasPlaceOpen) {
+      window.history.back();
+    } else {
+      updateView({ placeId: null });
+    }
+  }
   function clear() {
-    setTypes([]);
-    setTags([]);
-    setQuery("");
+    updateView({ selectedTypes: [], tags: [], query: "" });
     setPanel("");
   }
   useEffect(() => {
@@ -296,11 +321,17 @@ function App() {
     function shortcut(e) {
       if (e.key === "Escape") setPanel("");
     }
+    function restoreView() {
+      setView(readView(window.location.search, types, allTags, places));
+      setPanel("");
+    }
     document.addEventListener("pointerdown", outside);
     document.addEventListener("keydown", shortcut);
+    window.addEventListener("popstate", restoreView);
     return () => {
       document.removeEventListener("pointerdown", outside);
       document.removeEventListener("keydown", shortcut);
+      window.removeEventListener("popstate", restoreView);
     };
   }, []);
   function showOnMap(p) {
@@ -308,7 +339,7 @@ function App() {
     setMobileMap(true);
   }
   function pick(p) {
-    setQuery(p.name);
+    updateView({ query: p.name });
     setPanel("");
     showOnMap(p);
     search.current.blur();
@@ -339,7 +370,7 @@ function App() {
             placeholder="Search places, areas, or tags…"
             value={query}
             onChange={(e) => {
-              setQuery(e.target.value);
+              updateView({ query: e.target.value });
               setPanel("search");
             }}
             onFocus={() => setPanel("search")}
@@ -355,7 +386,7 @@ function App() {
             <button
               aria-label="Clear search"
               onClick={() => {
-                setQuery("");
+                updateView({ query: "" });
                 search.current.focus();
               }}
             >
@@ -391,7 +422,9 @@ function App() {
                   key={type}
                   style={{ "--accent": colors[type] }}
                   aria-pressed={selectedTypes.includes(type)}
-                  onClick={() => setTypes(toggle(selectedTypes, type))}
+                  onClick={() =>
+                    updateView({ selectedTypes: toggle(selectedTypes, type) })
+                  }
                 >
                   <Icon size={15} />
                   {type}
@@ -416,7 +449,7 @@ function App() {
                     <input
                       type="checkbox"
                       checked={tags.includes(t)}
-                      onChange={() => setTags(toggle(tags, t))}
+                      onChange={() => updateView({ tags: toggle(tags, t) })}
                     />
                     {t}
                   </label>
@@ -457,7 +490,7 @@ function App() {
             {visible.map((p) => (
               <PlaceCard
                 place={p}
-                onOpen={setSelected}
+                onOpen={openPlace}
                 onHover={setHoveredId}
                 onFocus={setFocusedCardId}
                 key={p.id}
@@ -477,10 +510,14 @@ function App() {
           places={filtered}
           overview={overview}
           onBounds={setBounds}
-          onOpen={setSelected}
+          onOpen={openPlace}
           focus={focus}
           highlightId={highlightId}
           visible={mobileMap}
+          selectedRail={selectedRail}
+          onToggleRail={(id) =>
+            updateView({ selectedRail: toggle(selectedRail, id) })
+          }
         />
       </div>
       <button
@@ -494,10 +531,10 @@ function App() {
         <Detail
           place={selected}
           key={selected.id}
-          onClose={() => setSelected(null)}
+          onClose={closePlace}
           onZoom={() => {
             showOnMap(selected);
-            setSelected(null);
+            closePlace();
           }}
         />
       )}

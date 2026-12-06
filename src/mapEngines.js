@@ -1,4 +1,8 @@
 import { colors } from "./places";
+import { railOverlay } from "./rail";
+import { prepareBasemap } from "./vectorBasemap";
+
+const osmCopyright = "https://www.openstreetmap.org/copyright";
 
 function pointStyle(p) {
   return colors[p.boundary ? "Explore" : p.types[0]];
@@ -28,7 +32,7 @@ function highlightControls() {
     },
   };
 }
-export function leafletMap(host, onBounds, onOpen, overview) {
+export function leafletMap(host, onBounds, onOpen, overview, onRailError, onBasemapError) {
   const L = window.L;
   const map = L.map(host, {
     zoomControl: false,
@@ -37,7 +41,9 @@ export function leafletMap(host, onBounds, onOpen, overview) {
     minZoom: 2,
     maxZoom: 19,
   });
-  L.control.attribution({ prefix: false, position: "bottomleft" }).addTo(map);
+  L.control.attribution({ prefix: false, position: "bottomleft" })
+    .addTo(map)
+    .addAttribution(`© <a href="${osmCopyright}">OpenStreetMap contributors</a>`);
   map.createPane("overview").style.zIndex = "190";
   L.imageOverlay(
     import.meta.env.BASE_URL + "tokyo-overview.svg",
@@ -47,22 +53,41 @@ export function leafletMap(host, onBounds, onOpen, overview) {
     ],
     { pane: "overview", interactive: false }
   ).addTo(map);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 19,
-    className: "night-tiles",
-    attribution:
-      '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
-  }).addTo(map);
+  let disposed = false;
+  prepareBasemap()
+    .then((base) => {
+      if (!disposed) base.addTo(map);
+    })
+    .catch(() => {
+      if (!disposed) onBasemapError();
+    });
+  map.createPane("rail").style.zIndex = "350";
+  const renderer = L.canvas({ pane: "rail" });
+  const rail = railOverlay(
+    () => map.getZoom(),
+    ({ color, width }, data) => {
+      const lines = L.geoJSON(data, {
+        renderer,
+        pane: "rail",
+        interactive: false,
+        style: { color, weight: width, opacity: 0.9 },
+      });
+      return (visible) => {
+        if (visible && !map.hasLayer(lines)) lines.addTo(map);
+        if (!visible && map.hasLayer(lines)) lines.remove();
+      };
+    },
+    onRailError
+  );
+  map.on("zoomend", rail.refresh);
   const group = L.layerGroup().addTo(map);
   const highlights = highlightControls();
   const report = () => {
     const b = map.getBounds();
-    onBounds({
-      north: b.getNorth(),
-      south: b.getSouth(),
-      west: b.getWest(),
-      east: b.getEast(),
-    });
+    onBounds(
+      { north: b.getNorth(), south: b.getSouth(), west: b.getWest(), east: b.getEast() },
+      map.getZoom()
+    );
   };
   map.on("moveend resize", report);
   const reset = () =>
@@ -78,6 +103,7 @@ export function leafletMap(host, onBounds, onOpen, overview) {
   observer.observe(host);
   return {
     reset,
+    setRail: rail.select,
     zoom: (delta) => map.setZoom(map.getZoom() + delta),
     focus(p) {
       if (p.boundary) {
@@ -136,6 +162,8 @@ export function leafletMap(host, onBounds, onOpen, overview) {
       }
     },
     destroy() {
+      disposed = true;
+      rail.destroy();
       observer.disconnect();
       map.remove();
     },
@@ -161,6 +189,7 @@ const styles = [
   { elementType: "labels.text.fill", stylers: [{ color: "#a8abc3" }] },
   { elementType: "labels.text.stroke", stylers: [{ color: "#252637" }] },
   { featureType: "poi", stylers: [{ visibility: "off" }] },
+  { featureType: "transit.line", stylers: [{ visibility: "off" }] },
   {
     featureType: "poi.park",
     elementType: "geometry",
@@ -182,7 +211,7 @@ const styles = [
     stylers: [{ color: "#172b44" }],
   },
 ];
-export async function googleMap(host, onBounds, onOpen, key, overview) {
+export async function googleMap(host, onBounds, onOpen, key, overview, onRailError) {
   const g = await loadGoogle(key);
   const map = new g.Map(host, {
     center: {
@@ -196,9 +225,34 @@ export async function googleMap(host, onBounds, onOpen, key, overview) {
     gestureHandling: "greedy",
   });
   const reset = () => map.fitBounds(overview, 40);
+  const credit = document.createElement("a");
+  credit.href = osmCopyright;
+  credit.className = "google-rail-credit";
+  credit.textContent = "Rail data © OpenStreetMap contributors";
+  credit.hidden = true;
+  map.controls[g.ControlPosition.LEFT_BOTTOM].push(credit);
+  const railData = [];
+  const rail = railOverlay(
+    () => map.getZoom(),
+    ({ color, width }, data) => {
+      const lines = new g.Data();
+      lines.addGeoJson(data);
+      lines.setStyle({
+        strokeColor: color,
+        strokeWeight: width,
+        strokeOpacity: 0.9,
+        clickable: false,
+        zIndex: -1,
+      });
+      railData.push(lines);
+      return (visible) => lines.setMap(visible ? map : null);
+    },
+    onRailError
+  );
+  const zoomListener = map.addListener("zoom_changed", rail.refresh);
   const listener = map.addListener("idle", () => {
     const b = map.getBounds();
-    if (b) onBounds(b.toJSON());
+    if (b) onBounds(b.toJSON(), map.getZoom());
   });
   reset();
   let overlays = [];
@@ -213,6 +267,10 @@ export async function googleMap(host, onBounds, onOpen, key, overview) {
   }
   return {
     reset,
+    setRail(ids) {
+      credit.hidden = ids.length === 0;
+      rail.select(ids);
+    },
     zoom: (delta) => map.setZoom(map.getZoom() + delta),
     focus(p) {
       if (p.boundary) {
@@ -283,6 +341,9 @@ export async function googleMap(host, onBounds, onOpen, key, overview) {
     },
     destroy() {
       listener.remove();
+      zoomListener.remove();
+      rail.destroy();
+      railData.forEach((lines) => lines.setMap(null));
       clear();
       host.replaceChildren();
     },

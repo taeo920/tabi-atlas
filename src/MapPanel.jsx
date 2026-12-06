@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Compass, LocateFixed, Minus, Plus } from "lucide-react";
 import { googleMap, leafletMap } from "./mapEngines";
 import { colors } from "./places";
+import { railLayers } from "./rail";
 export default function MapPanel({
   places,
   overview,
@@ -10,18 +11,39 @@ export default function MapPanel({
   focus,
   highlightId,
   visible,
+  selectedRail,
+  onToggleRail,
 }) {
   const host = useRef(null),
-    engine = useRef(null);
+    engine = useRef(null),
+    openPlace = useRef(onOpen);
   const [ready, setReady] = useState(false),
     [fallback, setFallback] = useState(false);
+  const [railErrors, setRailErrors] = useState([]);
+  const [basemapError, setBasemapError] = useState(false);
+  const [zoom, setZoom] = useState(null);
+  useEffect(() => {
+    openPlace.current = onOpen;
+  }, [onOpen]);
   useEffect(() => {
     let disposed = false;
+    const handleOpen = (place) => openPlace.current(place);
+    const reportBounds = (bounds, mapZoom) => {
+      onBounds(bounds);
+      setZoom(mapZoom);
+    };
     const useFallback = () => {
       if (disposed) return;
       engine.current?.destroy();
       host.current.replaceChildren();
-      engine.current = leafletMap(host.current, onBounds, onOpen, overview);
+      engine.current = leafletMap(
+        host.current,
+        reportBounds,
+        handleOpen,
+        overview,
+        setRailErrors,
+        () => setBasemapError(true)
+      );
       setFallback(Boolean(import.meta.env.VITE_GOOGLE_MAPS_API_KEY));
       setReady(true);
     };
@@ -35,10 +57,11 @@ export default function MapPanel({
       try {
         const google = await googleMap(
           host.current,
-          onBounds,
-          onOpen,
+          reportBounds,
+          handleOpen,
           key,
-          overview
+          overview,
+          setRailErrors
         );
         if (disposed) {
           google.destroy();
@@ -56,7 +79,10 @@ export default function MapPanel({
       delete window.gm_authFailure;
       engine.current?.destroy();
     };
-  }, [onBounds, onOpen, overview]);
+  }, [onBounds, overview]);
+  useEffect(() => {
+    if (ready) engine.current.setRail(selectedRail);
+  }, [selectedRail, ready, fallback]);
   useEffect(() => {
     if (ready) engine.current.render(places);
   }, [places, ready, fallback]);
@@ -75,7 +101,33 @@ export default function MapPanel({
       <div className="map-caption">
         <Compass size={16} /> Trip map
       </div>
-      {fallback && <div className="provider-status">Using OpenStreetMap</div>}
+      <div className="rail-controls" role="group" aria-label="Rail layers">
+        {railLayers.map(({ id, label, color, minZoom }) => {
+          const needsZoom = zoom !== null && zoom < minZoom;
+          const selected = selectedRail.includes(id);
+          return (
+            <button
+              key={id}
+              aria-pressed={selected}
+              onClick={() => onToggleRail(id)}
+              style={{ "--rail-color": color }}
+              title={needsZoom ? "Zoom in to see " + label.toLowerCase() : label}
+            >
+              {label}
+              {selected && needsZoom && <small>Zoom in</small>}
+            </button>
+          );
+        })}
+      </div>
+      {(basemapError || railErrors.length > 0 || fallback) && (
+        <div className="provider-status" role="status">
+          {basemapError && <div>Basemap unavailable</div>}
+          {railErrors.map((id) => (
+            <div key={id}>{railLayers.find((layer) => layer.id === id).label} unavailable</div>
+          ))}
+          {fallback && !basemapError && <div>Using OpenStreetMap</div>}
+        </div>
+      )}
       <div className="map-controls">
         <button aria-label="Zoom in" onClick={() => engine.current?.zoom(1)}>
           <Plus />

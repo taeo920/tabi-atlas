@@ -8,11 +8,23 @@ Use Node 22 and npm. Run `npm ci`, then `npm run dev`. Open the URL Vite prints.
 
 ## Map providers
 
-The default preview uses Leaflet with OpenStreetMap tiles. A simplified central Tokyo orientation map sits below the tiles if the network is unavailable. Online tiles supply street-level detail. Wikimedia supplies the sample photos. Cards show the Japanese place name when a photo is unavailable.
+The default map uses Leaflet and MapLibre with the dark OpenFreeMap vector basemap. The style hides the basemap's rail lines so the three rail overlays control track visibility. A simplified central Tokyo orientation map sits below the basemap if the network or WebGL is unavailable.
 
 To use Google Maps, enable Maps JavaScript API and billing in your Google Cloud project. Create a browser key, restrict it to Maps JavaScript API and the HTTP referrers for your local development and published sites. For example, allow `http://127.0.0.1:5173/*` and `https://YOUR-USER.github.io/*`. Set quotas appropriate to your budget. Copy `.env.example` to `.env.local`, set `VITE_GOOGLE_MAPS_API_KEY`, then restart Vite or rebuild. Browser keys appear in the served JavaScript by design.
 
 [Google Maps setup](https://developers.google.com/maps/documentation/javascript/get-api-key) · [Pricing](https://developers.google.com/maps/billing-and-pricing/pricing)
+
+## Rail layers
+
+Toggle the layers on the map. They start off on a fresh link. Each layer loads when selected and in zoom range.
+
+| Layer | Color | Coverage |
+| --- | --- | --- |
+| Shinkansen | Pink | Active railway ways tagged high-speed or named Shinkansen. |
+| Major rail | Blue | Conventional rail ways tagged as main lines. Zoom level 7 and closer. |
+| Minor rail | Amber | Other mapped rail, including branches and urban rail. Zoom level 10 and closer. |
+
+The GitHub Pages workflow processes the [Geofabrik Japan extract](https://download.geofabrik.de/asia/japan.html) and caches the resulting GeoJSON. For local use, install Osmium and Python 3, then run `bash scripts/build-rail-data.sh`. Pass a local Japan `.osm.pbf` as the first argument to reuse an extract. Generated data lives in `public/rail/` and uses the [OpenStreetMap ODbL](https://www.openstreetmap.org/copyright).
 
 ## Publish on GitHub Pages
 
@@ -57,6 +69,20 @@ A prompt for routine updates:
 > Add the following places to src/data/places.json. Preserve existing IDs and records, reuse types and tags, verify coordinates and transit access, and include photo sources and license credits. Supply an ordered boundary for each Explore area. Leave uncertain prices out. Run npm run check:data.
 
 Type, Tags and search must all match. Selected terms inside Type or Tags match any term. Search covers names, Japanese names, neighborhoods, tags and types, ignoring Latin accents. Suggestions cover the full filtered collection and move the map to the chosen place. The map opens and resets to fit all saved places. The sidebar responds to the current map bounds, including partially visible polygons. On mobile, the Places button switches between the viewport’s list and map.
+
+## Share a view
+
+Copy the address bar after applying filters or opening a place. A link can include filters and a place together.
+
+| Parameter | Format |
+| --- | --- |
+| `type` | A place type. Repeat for multiple types. |
+| `tag` | A tag name. Repeat for multiple tags. |
+| `q` | Search text. |
+| `place` | The stable place ID from `places.json`. Opens its detail dialog. |
+| `rail` | `shinkansen`, `major`, or `minor`. Repeat to enable multiple layers. |
+
+For example, use `?type=Explore&tag=City` to show the cities or `?place=kyoto` to open Kyoto.
 
 ## Project layout
 

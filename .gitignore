@@ -1,5 +1,6 @@
 node_modules/
 dist/
+public/rail/
 .env*
 !.env.example
 .DS_Store
