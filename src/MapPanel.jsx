@@ -2,7 +2,14 @@ import React, { useEffect, useRef, useState } from "react";
 import { Compass, LocateFixed, Minus, Plus } from "lucide-react";
 import { googleMap, leafletMap } from "./mapEngines";
 import { colors } from "./places";
-export default function MapPanel({ places, onBounds, onOpen, focus, visible }) {
+export default function MapPanel({
+  places,
+  overview,
+  onBounds,
+  onOpen,
+  focus,
+  visible,
+}) {
   const host = useRef(null),
     engine = useRef(null);
   const [ready, setReady] = useState(false),
@@ -13,7 +20,7 @@ export default function MapPanel({ places, onBounds, onOpen, focus, visible }) {
       if (disposed) return;
       engine.current?.destroy();
       host.current.replaceChildren();
-      engine.current = leafletMap(host.current, onBounds, onOpen);
+      engine.current = leafletMap(host.current, onBounds, onOpen, overview);
       setFallback(Boolean(import.meta.env.VITE_GOOGLE_MAPS_API_KEY));
       setReady(true);
     };
@@ -25,7 +32,13 @@ export default function MapPanel({ places, onBounds, onOpen, focus, visible }) {
         return;
       }
       try {
-        const google = await googleMap(host.current, onBounds, onOpen, key);
+        const google = await googleMap(
+          host.current,
+          onBounds,
+          onOpen,
+          key,
+          overview
+        );
         if (disposed) {
           google.destroy();
           return;
@@ -42,7 +55,7 @@ export default function MapPanel({ places, onBounds, onOpen, focus, visible }) {
       delete window.gm_authFailure;
       engine.current?.destroy();
     };
-  }, [onBounds, onOpen]);
+  }, [onBounds, onOpen, overview]);
   useEffect(() => {
     if (ready) engine.current.render(places);
   }, [places, ready, fallback]);
@@ -67,8 +80,8 @@ export default function MapPanel({ places, onBounds, onOpen, focus, visible }) {
           <Minus />
         </button>
         <button
-          aria-label="Reset to Tokyo overview"
-          title="Tokyo overview"
+          aria-label="Reset map to all places"
+          title="All places"
           onClick={() => engine.current?.reset()}
         >
           <LocateFixed />

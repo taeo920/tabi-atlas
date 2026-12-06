@@ -5,6 +5,25 @@ export const colors = {
   Explore: "#88c6a2",
 };
 export const types = Object.keys(colors);
+export function overviewBounds(places) {
+  if (!places.length) {
+    return { south: 24, north: 46, west: 122, east: 146 };
+  }
+  const points = places.flatMap(({ lat, lng, boundary }) => [
+    [lat, lng],
+    ...(boundary ?? []),
+  ]);
+  const latitudes = points.map(([lat]) => lat);
+  const longitudes = points.map(([, lng]) => lng);
+  const south = Math.min(...latitudes);
+  const west = Math.min(...longitudes);
+  return {
+    south,
+    north: Math.max(south + 0.01, ...latitudes),
+    west,
+    east: Math.max(west + 0.01, ...longitudes),
+  };
+}
 export function normalize(value) {
   return value
     .normalize("NFD")

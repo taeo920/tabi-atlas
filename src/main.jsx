@@ -22,11 +22,12 @@ import {
 import MapPanel from "./MapPanel";
 import { jpyPerUsd } from "./config";
 import places from "./data/places.json";
-import { colors, inView, matches, types } from "./places";
+import { colors, inView, matches, overviewBounds, types } from "./places";
 import "./style.css";
 
 const icons = { Do: Camera, Eat: Utensils, Stay: BedDouble, Explore: Trees };
 const allTags = [...new Set(places.flatMap((p) => p.tags))].sort();
+const overview = overviewBounds(places);
 const yen = new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: "JPY",
@@ -171,6 +172,15 @@ function Detail({ place: p, onClose }) {
             <a href={website} target="_blank" rel="noreferrer">
               Visit website <ArrowUpRight size={15} />
             </a>
+          )}
+          {p.hours && (
+            <>
+              <h3>Hours</h3>
+              <p>{p.hours.summary}</p>
+              <a href={p.hours.source} target="_blank" rel="noreferrer">
+                Check current hours <ArrowUpRight size={15} />
+              </a>
+            </>
           )}
           {notes && (
             <>
@@ -429,6 +439,7 @@ function App() {
         </aside>
         <MapPanel
           places={filtered}
+          overview={overview}
           onBounds={setBounds}
           onOpen={setSelected}
           focus={focus}

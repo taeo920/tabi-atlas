@@ -30,6 +30,10 @@ function validatePrice(price, label) {
     );
   }
 }
+function validateWebUrl(url, message) {
+  assert(typeof url === "string" && /^https?:\/\//i.test(url.trim()), message);
+  assert.doesNotThrow(() => new URL(url), message);
+}
 for (const [i, p] of places.entries()) {
   const label = p.id || "Record " + (i + 1);
   for (const field of ["id", "name", "neighborhood", "description"])
@@ -51,10 +55,20 @@ for (const [i, p] of places.entries()) {
     label + " needs a tags array"
   );
   if (p.website !== undefined) {
-    const message = label + " needs an absolute HTTP or HTTPS website URL";
-    assert(typeof p.website === "string", message);
-    assert(/^https?:\/\//i.test(p.website.trim()), message);
-    assert.doesNotThrow(() => new URL(p.website), message);
+    validateWebUrl(
+      p.website,
+      label + " needs an absolute HTTP or HTTPS website URL"
+    );
+  }
+  if (p.hours !== undefined) {
+    assert(
+      typeof p.hours?.summary === "string" && p.hours.summary.trim(),
+      label + " needs a nonempty hours summary"
+    );
+    validateWebUrl(
+      p.hours.source,
+      label + " needs an absolute HTTP or HTTPS hours source URL"
+    );
   }
   if (p.types.includes("Explore") || p.boundary)
     assert(

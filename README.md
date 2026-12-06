@@ -35,6 +35,7 @@ Edit `src/data/places.json`. Array order sets the default list order. The first 
 | tags | Array of strings. Reuse an existing tag when possible. |
 | japanese, notes, transit | Optional strings. Keep group notes in the JSON. |
 | website | Optional absolute HTTP or HTTPS URL. The place modal shows a Visit website link when provided. |
+| hours | Optional object with a `summary` in Japan local time and a `source` URL pointing to the published hours. Use the date-specific calendar for venues with variable hours. |
 | images | Optional array of objects with url, alt, credit and source. Credit and source appear in the modal. Local images can live in public/photos with relative URLs such as ./photos/temple.jpg. |
 | boundary | Required for Explore. Supply at least three perimeter vertices in order as [latitude, longitude]. The outlines in the trip data are approximate. |
 | prices | Optional array of price objects in display order. Each entry needs a nonnegative numeric `jpy` amount and can include a `title` and `description`. Omit the field or use an empty array to hide Pricing. |
@@ -55,7 +56,7 @@ A prompt for routine updates:
 
 > Add the following places to src/data/places.json. Preserve existing IDs and records, reuse types and tags, verify coordinates and transit access, and include photo sources and license credits. Supply an ordered boundary for each Explore area. Leave uncertain prices out. Run npm run check:data.
 
-Type, Tags and search must all match. Selected terms inside Type or Tags match any term. Search covers names, Japanese names, neighborhoods, tags and types, ignoring Latin accents. Suggestions cover the full filtered collection and move the map to the chosen place. The sidebar responds to the current map bounds, including partially visible polygons. On mobile, the Places button switches between the viewport’s list and map.
+Type, Tags and search must all match. Selected terms inside Type or Tags match any term. Search covers names, Japanese names, neighborhoods, tags and types, ignoring Latin accents. Suggestions cover the full filtered collection and move the map to the chosen place. The map opens and resets to fit all saved places. The sidebar responds to the current map bounds, including partially visible polygons. On mobile, the Places button switches between the viewport’s list and map.
 
 ## Project layout
 

@@ -1,6 +1,5 @@
 import { colors } from "./places";
 
-const home = { south: 35.652, north: 35.724, west: 139.691, east: 139.806 };
 function pointStyle(p) {
   return colors[p.boundary ? "Explore" : p.types[0]];
 }
@@ -11,7 +10,7 @@ function svgPin(color) {
     '" stroke="#262435" stroke-width="2"/><circle cx="16" cy="15" r="5" fill="#262435"/></svg>'
   );
 }
-export function leafletMap(host, onBounds, onOpen) {
+export function leafletMap(host, onBounds, onOpen, overview) {
   const L = window.L;
   const map = L.map(host, {
     zoomControl: false,
@@ -50,8 +49,8 @@ export function leafletMap(host, onBounds, onOpen) {
   const reset = () =>
     map.fitBounds(
       [
-        [home.south, home.west],
-        [home.north, home.east],
+        [overview.south, overview.west],
+        [overview.north, overview.east],
       ],
       { padding: [30, 48], animate: false }
     );
@@ -140,22 +139,25 @@ const styles = [
     stylers: [{ color: "#172b44" }],
   },
 ];
-export async function googleMap(host, onBounds, onOpen, key) {
+export async function googleMap(host, onBounds, onOpen, key, overview) {
   const g = await loadGoogle(key);
   const map = new g.Map(host, {
-    center: { lat: 35.688, lng: 139.748 },
-    zoom: 12,
+    center: {
+      lat: (overview.south + overview.north) / 2,
+      lng: (overview.west + overview.east) / 2,
+    },
+    zoom: 5,
     disableDefaultUI: true,
     styles,
     clickableIcons: false,
     gestureHandling: "greedy",
   });
-  const reset = () => map.fitBounds(home, 40);
-  reset();
+  const reset = () => map.fitBounds(overview, 40);
   const listener = map.addListener("idle", () => {
     const b = map.getBounds();
     if (b) onBounds(b.toJSON());
   });
+  reset();
   let overlays = [];
   function clear() {
     overlays.forEach((o) => {

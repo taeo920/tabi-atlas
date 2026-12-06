@@ -47,7 +47,11 @@
         "credit": "Fotointheworld · CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Ghibli_Museum_2024.JPG"
       }
-    ]
+    ],
+    "hours": {
+      "summary": "10:00–18:00 on open days. Entry requires a timed reservation. Check the museum calendar for closures.",
+      "source": "https://www.ghibli-museum.jp/en/hours-and-directions/"
+    }
   },
   {
     "id": "universal-studios-japan",
@@ -75,7 +79,11 @@
         "credit": "Leeyj0401 · CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Universal_Studios_in_Japan.jpg"
       }
-    ]
+    ],
+    "hours": {
+      "summary": "Opening and closing times vary by date. Check the official calendar for your visit date.",
+      "source": "https://www.usj.co.jp/web/en/us/park-guide/schedule/park-hour2"
+    }
   },
   {
     "id": "pokemon-center-shibuya",
@@ -109,7 +117,11 @@
         "credit": "Dick Thomas Johnson · CC BY 2.0",
         "source": "https://commons.wikimedia.org/wiki/File:Pok%C3%A9mon_Center_Shibuya_%2852506444605%29.jpg"
       }
-    ]
+    ],
+    "hours": {
+      "summary": "Daily 10:00–21:00. Check the shop page for holiday or special-event changes.",
+      "source": "https://shop.pokemon.co.jp/en/shop/pokemoncenter-shibuya"
+    }
   },
   {
     "id": "akihabara",
@@ -163,7 +175,11 @@
         "credit": "Ocdp · CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Akihabara_01.jpg"
       }
-    ]
+    ],
+    "hours": {
+      "summary": "Public streets are accessible throughout the day. Shops set their own opening hours. On scheduled pedestrian Sundays, Chuo-dori closes to vehicles 13:00–18:00 April–September and 13:00–17:00 October–March.",
+      "source": "https://www.gotokyo.org/en/spot/55/"
+    }
   },
   {
     "id": "golden-gai",
@@ -213,7 +229,11 @@
         "credit": "てらたにこういち · CC BY 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Shinjuku_Golden_Gai.jpg"
       }
-    ]
+    ],
+    "hours": {
+      "summary": "The alleys are open 24 hours. Individual bars set their own hours.",
+      "source": "https://www.google.com/maps/search/Golden%20Gai%2C%20Tokyo?hl=en"
+    }
   },
   {
     "id": "baltimore-golden-gai",
@@ -294,7 +314,11 @@
         "credit": "Igorberger · CC BY-SA 3.0",
         "source": "https://commons.wikimedia.org/wiki/File:Kurokawa-onsen.jpg"
       }
-    ]
+    ],
+    "hours": {
+      "summary": "Bath hours vary by inn and may change with maintenance or capacity. The ryokan association answers inquiries 09:00–18:00.",
+      "source": "https://www.kurokawaonsen.or.jp/campaign/parking/"
+    }
   },
   {
     "id": "oyado-hanabo",
@@ -315,7 +339,11 @@
     "description": "A wooded riverside ryokan near Kurokawa Onsen with detached guest rooms, private hot-spring baths and seasonal kaiseki meal plans.",
     "website": "https://www.hanabou.com/",
     "transit": "Take a bus to Kurokawa Onsen and arrange the final ride with the inn in advance. Confirm local taxi availability before relying on it.",
-    "notes": "The restaurant is presented as part of the stay. Ask before booking whether the inn can accommodate a strictly gluten-free pescatarian meal, including shared preparation and seasonings. Room and meal-plan rates vary by date."
+    "notes": "The restaurant is presented as part of the stay. Ask before booking whether the inn can accommodate a strictly gluten-free pescatarian meal, including shared preparation and seasonings. Room and meal-plan rates vary by date.",
+    "hours": {
+      "summary": "Standard check-in is from 15:00. Check-out is by 10:00. Confirm meal times and any plan-specific arrival requirements with the inn.",
+      "source": "https://www.hanabou.com/faq.html"
+    }
   },
   {
     "id": "fuji-q-highland",
@@ -355,7 +383,11 @@
         "credit": "Dick Thomas Johnson · CC BY 2.0",
         "source": "https://commons.wikimedia.org/wiki/File:Fuji-Q_Highland_%2849321868041%29.jpg"
       }
-    ]
+    ],
+    "hours": {
+      "summary": "Park hours and ride schedules vary by date. Check the official operating calendar before visiting.",
+      "source": "https://www.fujiq.jp/en/schedule/"
+    }
   },
   {
     "id": "teamlab-borderless",
@@ -389,7 +421,11 @@
         "credit": "DannyWithLove · CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:TeamLab_Borderless_Azabudai_Hills.jpg"
       }
-    ]
+    ],
+    "hours": {
+      "summary": "Usually 08:30–21:00, with last entry at 20:00. The official calendar lists exceptions and closed days.",
+      "source": "https://www.teamlab.art/e/tokyo/"
+    }
   },
   {
     "id": "teamlab-planets",
@@ -423,7 +459,11 @@
         "credit": "Big Ben in Japan · CC BY-SA 2.0",
         "source": "https://commons.wikimedia.org/wiki/File:At_teamLab_Planets_%2848277798316%29.jpg"
       }
-    ]
+    ],
+    "hours": {
+      "summary": "Usually 08:00–22:00, with last entry at 21:00. Check the official calendar for closures and shorter hours.",
+      "source": "https://www.teamlab.art/e/planets/"
+    }
   },
   {
     "id": "teamlab-biovortex-kyoto",
@@ -449,7 +489,11 @@
         "jpy": 3800,
         "description": "Varies by date and time."
       }
-    ]
+    ],
+    "hours": {
+      "summary": "09:00–21:00, with last entry at 19:30. Check the official calendar for closures.",
+      "source": "https://www.teamlab.art/e/kyoto/"
+    }
   },
   {
     "id": "teamlab-botanical-garden-osaka",
@@ -476,7 +520,11 @@
         "jpy": 1800,
         "description": "Varies by date."
       }
-    ]
+    ],
+    "hours": {
+      "summary": "Evenings only. Opening time changes with the season. The current calendar generally shows a 21:30 close and 20:30 last entry.",
+      "source": "https://www.teamlab.art/e/botanicalgarden/"
+    }
   },
   {
     "id": "teamlab-field",
@@ -497,7 +545,11 @@
     "description": "A planted field and outdoor installation at A Cafe in the Field of the Can Can Factory.",
     "website": "https://www.teamlab.art/e/field/",
     "transit": "Walk about 12 minutes from Kintetsu Wakae-Iwata Station. The café is at 1-1-15 Wakaehigashimachi.",
-    "notes": "Exhibition access is for café guests. Check available café reservations and meal pricing on the official page."
+    "notes": "Exhibition access is for café guests. Check available café reservations and meal pricing on the official page.",
+    "hours": {
+      "summary": "Typically 10:30–16:30 and 17:30–21:20, with last entry at 15:30 and 20:40 respectively. Generally closed Tuesdays and Wednesdays. Check the café calendar for exceptions.",
+      "source": "https://www.teamlab.art/e/field/"
+    }
   },
   {
     "id": "teamlab-forest-fukuoka",
@@ -522,7 +574,11 @@
         "jpy": 2400,
         "description": "Check pricing for the visit date."
       }
-    ]
+    ],
+    "hours": {
+      "summary": "Weekdays 11:00–19:00. Weekends and public holidays 10:00–19:00. Confirm any dome event adjustments for your date.",
+      "source": "https://www.teamlab.art/e/forest/"
+    }
   },
   {
     "id": "teamlab-future-park-okinawa",
@@ -546,7 +602,11 @@
         "title": "Adult admission",
         "jpy": 2000
       }
-    ]
+    ],
+    "hours": {
+      "summary": "10:00–20:00, with last entry at 19:00. Closed on the third Thursday of each month.",
+      "source": "https://www.teamlab.art/e/futurepark-okinawa/"
+    }
   },
   {
     "id": "teamlab-ruins-and-heritage",
@@ -576,185 +636,11 @@
         "title": "Bath and sauna plan, from",
         "jpy": 4400
       }
-    ]
-  },
-  {
-    "id": "teamlab-mifuneyama-hotel",
-    "name": "teamLab at Mifuneyama Rakuen Hotel",
-    "japanese": "御船山楽園ホテル",
-    "neighborhood": "Mifuneyama Rakuen, Takeo, Saga",
-    "lat": 33.1821,
-    "lng": 130.01805,
-    "types": [
-      "Do"
     ],
-    "tags": [
-      "teamLab",
-      "Digital art"
-    ],
-    "description": "A hotel lobby installation of light-filled lamps at the same property as Ruins and Heritage.",
-    "website": "https://www.teamlab.art/e/mifuneyama_lamp/",
-    "transit": "From JR Takeo-Onsen Station take a bus to Mifuneyama Rakuen or a short taxi ride.",
-    "notes": "Access is for guests of the listed inns, eligible tea-house customers or holders of the Ruins and Heritage ticket. The pin is approximate within the Mifuneyama Rakuen property."
-  },
-  {
-    "id": "teamlab-matama-beach",
-    "name": "teamLab Gallery Matama Beach",
-    "japanese": "チームラボギャラリー真玉海岸",
-    "neighborhood": "Usuno, Bungotakada, Oita",
-    "lat": 33.62731,
-    "lng": 131.47594,
-    "types": [
-      "Do"
-    ],
-    "tags": [
-      "teamLab",
-      "Digital art"
-    ],
-    "description": "A small permanent gallery near Matama Beach with a digital installation inspired by seasonal flowers of the Kunisaki Peninsula.",
-    "website": "https://www.city.bungotakada.oita.jp/site/showanomachi/1288.html",
-    "transit": "Check local bus service from Bungotakada toward Usuno or arrange a taxi from JR Usa Station.",
-    "prices": [
-      {
-        "title": "Adult gallery ticket",
-        "jpy": 420
-      },
-      {
-        "title": "Three-gallery pass",
-        "jpy": 1000,
-        "description": "Also covers the Shōwa no Machi gallery and the Nagasakibana digital art museum."
-      }
-    ]
-  },
-  {
-    "id": "teamlab-showa-no-machi",
-    "name": "teamLab Gallery Shōwa no Machi",
-    "japanese": "チームラボギャラリー昭和の町",
-    "neighborhood": "Shōwa Roman Gura, Bungotakada, Oita",
-    "lat": 33.55758,
-    "lng": 131.43906,
-    "types": [
-      "Do"
-    ],
-    "tags": [
-      "teamLab",
-      "Digital art"
-    ],
-    "description": "A permanent gallery in Bungotakada’s retro Shōwa district. Its interactive installation brings visitors’ drawings into a digital field.",
-    "website": "https://www.city.bungotakada.oita.jp/site/showanomachi/1329.html",
-    "transit": "Take a bus or taxi from JR Usa Station to Bungotakada, then walk to Shōwa Roman Gura.",
-    "prices": [
-      {
-        "title": "Adult gallery ticket",
-        "jpy": 440
-      },
-      {
-        "title": "Three-gallery pass",
-        "jpy": 1000
-      }
-    ]
-  },
-  {
-    "id": "teamlab-tashibunosho",
-    "name": "teamLab Tashibunosho at Bungotakada City Hall",
-    "japanese": "四季千年神田図－田染荘",
-    "neighborhood": "Korenagamachi, Bungotakada, Oita",
-    "lat": 33.55656,
-    "lng": 131.44711,
-    "types": [
-      "Do"
-    ],
-    "tags": [
-      "teamLab",
-      "Digital art"
-    ],
-    "description": "A permanent digital work depicting the seasonal life of the Tashibunosho terraced rice fields, displayed at the city hall.",
-    "website": "https://www.city.bungotakada.oita.jp/site/showanomachi/1330.html",
-    "transit": "Take a bus or taxi from JR Usa Station to Bungotakada’s Takada City Hall building.",
-    "notes": "Check the city’s listing for viewing hours before making a separate trip."
-  },
-  {
-    "id": "teamlab-ginza-six",
-    "name": "teamLab at GINZA SIX",
-    "japanese": "生命の壁にある水粒子の宇宙",
-    "neighborhood": "Ginza, Tokyo",
-    "lat": 35.6695,
-    "lng": 139.76398,
-    "types": [
-      "Do"
-    ],
-    "tags": [
-      "teamLab",
-      "Digital art"
-    ],
-    "description": "Universe of Water Particles on the Living Wall is a digital waterfall installation in the GINZA SIX shopping complex.",
-    "website": "https://ginza6.tokyo/art_en/",
-    "transit": "Walk from Ginza Station to GINZA SIX and check the building’s art directory for the installation.",
-    "prices": [
-      {
-        "title": "Public viewing",
-        "jpy": 0
-      }
-    ]
-  },
-  {
-    "id": "teamlab-moonflower-sagaya",
-    "name": "teamLab at MoonFlower Sagaya Ginza",
-    "japanese": "MoonFlower Sagaya 銀座",
-    "neighborhood": "Ginza, Tokyo",
-    "lat": 35.67411,
-    "lng": 139.76728,
-    "types": [
-      "Do"
-    ],
-    "tags": [
-      "teamLab",
-      "Digital art",
-      "Dining",
-      "Reservations"
-    ],
-    "description": "An intimate dinner experience where digital seasonal imagery responds to dishes and tableware.",
-    "website": "https://moonflower-sagaya.com/en/",
-    "transit": "Use exit 5 at Ginza-itchome Station on the Yurakucho Line. The dining room is on the sixth floor at 2-5-19 Ginza.",
-    "notes": "Advance booking is required. The advertised menu centers on Saga beef. Check substitutions directly if needed.",
-    "prices": [
-      {
-        "title": "Nine-course dinner",
-        "jpy": 39600,
-        "description": "Per person, tax included."
-      }
-    ]
-  },
-  {
-    "id": "teamlab-fukuoka-castle",
-    "name": "teamLab Digitized Fukuoka Castle Ruins",
-    "japanese": "チームラボ 福岡城跡 光ノ祭",
-    "neighborhood": "Maizuru Park, Fukuoka",
-    "lat": 33.58491,
-    "lng": 130.38349,
-    "types": [
-      "Do"
-    ],
-    "tags": [
-      "teamLab",
-      "Digital art",
-      "Outdoor",
-      "Limited run"
-    ],
-    "description": "An outdoor light exhibition on the stone walls and paths of the Fukuoka Castle ruins.",
-    "website": "https://www.teamlab.art/e/fukuoka-castle/",
-    "transit": "Walk about eight minutes from Akasaka or Ohori Park subway station to the exhibition entrance.",
-    "notes": "Limited run. The published closing date is January 11, 2027.",
-    "prices": [
-      {
-        "title": "Adult weekday admission",
-        "jpy": 2300
-      },
-      {
-        "title": "Adult weekend and holiday admission",
-        "jpy": 2500
-      }
-    ]
+    "hours": {
+      "summary": "Art exhibition 11:00–22:00. The bathhouse ruins artwork is viewable after sunset. Check the official listing for tea and sauna times.",
+      "source": "https://www.teamlab.art/e/mifuneyamarakuen-sauna/"
+    }
   },
   {
     "id": "okinawa-churaumi-aquarium",
@@ -798,7 +684,11 @@
         "credit": "そらみみ · CC BY-SA 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Main_tank_of_the_Kuroshio_Sea_in_Okinawa_Churaumi_Aquarium.JPG"
       }
-    ]
+    ],
+    "hours": {
+      "summary": "Usually 08:30–18:30, with last entry at 17:30. Extended hours apply on select peak-season dates.",
+      "source": "https://churaumi.okinawa/en/guide/hour/"
+    }
   },
   {
     "id": "daikoku-parking-area",
@@ -817,7 +707,11 @@
     ],
     "description": "An expressway service area known for informal gatherings of modified Japanese cars and other enthusiast vehicles.",
     "website": "https://www.shutoko.jp/lang/driving/pa/",
-    "notes": "Goal: catch a JDM car meet. Access is by vehicle from the Bayshore or Daikoku expressway routes. Arrange round-trip transport with a driver or a tour. Meets have no guaranteed schedule and the operator can close the lot."
+    "notes": "Goal: catch a JDM car meet. Access is by vehicle from the Bayshore or Daikoku expressway routes. Arrange round-trip transport with a driver or a tour. Meets have no guaranteed schedule and the operator can close the lot.",
+    "hours": {
+      "summary": "Normally open 24 hours, subject to temporary closures. Shops and restaurants have separate hours. Informal car meets have no published schedule.",
+      "source": "https://www.shutoko-sv.jp/pa/daikoku"
+    }
   },
   {
     "id": "matenro-private-drift-lesson",
@@ -860,7 +754,11 @@
         "jpy": 259800,
         "description": "Total for the booking."
       }
-    ]
+    ],
+    "hours": {
+      "summary": "By reservation, Monday–Friday. Lessons run 09:00–12:00 or 13:00–16:00. Published pickup times are 07:45 and 11:30 respectively.",
+      "source": "https://matenro-drift-racing.com/products/private-drift-lesson_tokyo-japan"
+    }
   },
   {
     "id": "nara-park",
@@ -928,7 +826,11 @@
         "credit": "Sohant · CC BY 4.0",
         "source": "https://commons.wikimedia.org/wiki/File:Nara_park_deer.jpg"
       }
-    ]
+    ],
+    "hours": {
+      "summary": "Park grounds are open 24 hours. Temples, museums, and other facilities set their own visitor hours.",
+      "source": "https://www.google.com/maps/search/%E5%A5%88%E8%89%AF%E5%85%AC%E5%9C%92"
+    }
   },
   {
     "id": "dawn-avatar-robot-cafe",
@@ -964,6 +866,10 @@
         "jpy": 5500,
         "description": "Includes admission and a meal."
       }
-    ]
+    ],
+    "hours": {
+      "summary": "Daily 11:00–21:00, with last entry and last order at 20:30. Reserved experiences have separate time slots.",
+      "source": "https://dawn2021.orylab.com/en/"
+    }
   }
 ]
