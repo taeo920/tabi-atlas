@@ -34,6 +34,7 @@ Edit `src/data/places.json`. Array order sets the default list order. The first 
 | types | One or more of Do, Eat, Stay, Explore. The first type sets a point’s color. |
 | tags | Array of strings. Reuse an existing tag when possible. |
 | japanese, notes, transit | Optional strings. Keep group notes in the JSON. |
+| website | Optional absolute HTTP or HTTPS URL. The place modal shows a Visit website link when provided. |
 | images | Optional array of objects with url, alt, credit and source. Credit and source appear in the modal. Local images can live in public/photos with relative URLs such as ./photos/temple.jpg. |
 | boundary | Required for Explore. Supply at least three perimeter vertices in order as [latitude, longitude]. The sample park outlines are approximate. |
 | price | Optional object with label, jpy and usd. Store numeric amounts for the same admission, meal, or room basis. USD is a planning estimate entered with the record. |

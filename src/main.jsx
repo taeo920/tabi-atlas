@@ -90,6 +90,8 @@ function Detail({ place: p, onClose }) {
     [index, setIndex] = useState(0);
   const images = p.images || [],
     image = images[index];
+  const notes = p.notes?.trim();
+  const website = p.website?.trim();
   useEffect(() => {
     const d = ref.current;
     d.showModal();
@@ -154,8 +156,17 @@ function Detail({ place: p, onClose }) {
             ))}
           </div>
           <p>{p.description}</p>
-          <h3>Trip notes</h3>
-          <p>{p.notes || "No notes yet."}</p>
+          {website && (
+            <a href={website} target="_blank" rel="noreferrer">
+              Visit website <ArrowUpRight size={15} />
+            </a>
+          )}
+          {notes && (
+            <>
+              <h3>Trip notes</h3>
+              <p>{notes}</p>
+            </>
+          )}
           {p.price && (
             <>
               <h3>Pricing</h3>

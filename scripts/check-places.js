@@ -34,6 +34,12 @@ for (const [i, p] of places.entries()) {
     Array.isArray(p.tags) && p.tags.every((t) => typeof t === "string"),
     label + " needs a tags array"
   );
+  if (p.website !== undefined) {
+    const message = label + " needs an absolute HTTP or HTTPS website URL";
+    assert(typeof p.website === "string", message);
+    assert(/^https?:\/\//i.test(p.website.trim()), message);
+    assert.doesNotThrow(() => new URL(p.website), message);
+  }
   if (p.types.includes("Explore") || p.boundary)
     assert(
       p.types.includes("Explore") &&
