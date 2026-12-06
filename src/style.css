@@ -318,16 +318,13 @@ aside {
   scrollbar-color: #434252 transparent;
 }
 .place-card {
-  position: relative;
   width: 100%;
-  display: flex;
-  align-items: stretch;
+  display: block;
   text-align: left;
   border: 1px solid #393947;
   background: #222330;
   border-radius: 9px;
-  padding: 8px;
-  gap: 13px;
+  padding: 0;
   margin-bottom: 10px;
   transition: border-color 0.15s, background 0.15s;
 }
@@ -396,15 +393,14 @@ aside {
   object-fit: cover;
 }
 .place-card .photo {
-  flex: 0 0 29%;
-  min-height: 104px;
-  border-radius: 5px;
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  max-height: 116px;
+  border-radius: 8px 8px 0 0;
 }
 .card-copy {
-  padding: 4px 4px 4px 0;
-  flex: 1;
-  min-width: 0;
-  align-self: center;
+  position: relative;
+  padding: 12px 26px 12px 12px;
 }
 .type-line {
   gap: 9px;
@@ -444,7 +440,7 @@ aside {
 .card-arrow {
   position: absolute;
   top: 11px;
-  right: 7px;
+  right: 8px;
   color: #807d93;
 }
 .empty {
@@ -477,6 +473,13 @@ aside {
 }
 .atlas-pin {
   filter: drop-shadow(0 2px 3px #1119);
+}
+.atlas-pin-highlighted svg {
+  transform: scale(1.38);
+  transform-origin: 50% 95%;
+}
+.atlas-pin-highlighted path {
+  stroke: #f4f1ff;
 }
 .park-name.leaflet-tooltip,
 .area-label {
@@ -582,7 +585,7 @@ dialog::backdrop {
   writing-mode: horizontal-tb;
   font-size: 46px;
 }
-.close,
+.detail-actions button,
 .carousel {
   position: absolute;
   background: #181925ed;
@@ -592,9 +595,15 @@ dialog::backdrop {
   align-items: center;
   justify-content: center;
 }
-.close {
+.detail-actions {
+  position: absolute;
   top: 12px;
   right: 12px;
+  display: flex;
+  gap: 8px;
+}
+.detail-actions button {
+  position: static;
   width: 34px;
   height: 34px;
 }
@@ -800,9 +809,6 @@ dialog::backdrop {
   }
   .detail-copy {
     padding: 18px;
-  }
-  .place-card .photo {
-    flex-basis: 26%;
   }
 }
 @media (max-width: 370px) {

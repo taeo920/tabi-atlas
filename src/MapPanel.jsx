@@ -8,6 +8,7 @@ export default function MapPanel({
   onBounds,
   onOpen,
   focus,
+  highlightId,
   visible,
 }) {
   const host = useRef(null),
@@ -60,8 +61,11 @@ export default function MapPanel({
     if (ready) engine.current.render(places);
   }, [places, ready, fallback]);
   useEffect(() => {
+    if (ready) engine.current.highlight(highlightId);
+  }, [highlightId, places, ready, fallback]);
+  useEffect(() => {
     if (ready && focus) engine.current.focus(focus.place);
-  }, [focus, ready]);
+  }, [focus, ready, fallback]);
   return (
     <section
       className={"map-panel " + (visible ? "mobile-on" : "")}

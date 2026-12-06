@@ -18,6 +18,7 @@ import {
   Trees,
   Utensils,
   X,
+  ZoomIn,
 } from "lucide-react";
 import MapPanel from "./MapPanel";
 import { jpyPerUsd } from "./config";
@@ -42,14 +43,17 @@ function toggle(current, value) {
     : [...current, value];
 }
 
-function Photo({ place, index = 0 }) {
+function Photo({ place, index = 0, coverOnly = false }) {
   const [failed, setFailed] = useState(false);
   const image = place.images?.[index];
+  if (coverOnly && (!image || failed)) return null;
   return (
     <div className={"photo photo-" + place.types[0].toLowerCase()}>
-      <span aria-hidden="true" className="photo-print">
-        {place.japanese || place.name}
-      </span>
+      {!coverOnly && (
+        <span aria-hidden="true" className="photo-print">
+          {place.japanese || place.name}
+        </span>
+      )}
       {image && !failed && (
         <img
           src={image.url}
@@ -70,10 +74,17 @@ function TypeLabel({ type }) {
     </span>
   );
 }
-function PlaceCard({ place, onOpen }) {
+function PlaceCard({ place, onOpen, onHover, onFocus }) {
   return (
-    <button className="place-card" onClick={() => onOpen(place)}>
-      <Photo place={place} />
+    <button
+      className="place-card"
+      onClick={() => onOpen(place)}
+      onMouseEnter={() => onHover(place.id)}
+      onMouseLeave={() => onHover(null)}
+      onFocus={() => onFocus(place.id)}
+      onBlur={() => onFocus(null)}
+    >
+      <Photo place={place} coverOnly />
       <div className="card-copy">
         <div className="type-line">
           {place.types.map((t) => (
@@ -85,17 +96,19 @@ function PlaceCard({ place, onOpen }) {
           <MapPin size={12} />
           {place.neighborhood}
         </div>
-        <div className="chips">
-          {place.tags.map((tag) => (
-            <span key={tag}>{tag}</span>
-          ))}
-        </div>
+        {place.tags.length > 0 && (
+          <div className="chips">
+            {place.tags.map((tag) => (
+              <span key={tag}>{tag}</span>
+            ))}
+          </div>
+        )}
+        <ChevronRight className="card-arrow" size={15} />
       </div>
-      <ChevronRight className="card-arrow" size={15} />
     </button>
   );
 }
-function Detail({ place: p, onClose }) {
+function Detail({ place: p, onClose, onZoom }) {
   const ref = useRef(null),
     [index, setIndex] = useState(0);
   const images = p.images || [],
@@ -121,14 +134,23 @@ function Detail({ place: p, onClose }) {
       <article className="detail">
         <div className="detail-photo">
           <Photo place={p} key={index} index={index} />
-          <button
-            className="close"
-            autoFocus
-            onClick={onClose}
-            aria-label="Close place"
-          >
-            <X size={20} />
-          </button>
+          <div className="detail-actions">
+            <button
+              onClick={onZoom}
+              aria-label="Zoom to place"
+              title="Zoom to place"
+            >
+              <ZoomIn size={20} />
+            </button>
+            <button
+              className="close"
+              autoFocus
+              onClick={onClose}
+              aria-label="Close place"
+            >
+              <X size={20} />
+            </button>
+          </div>
           {images.length > 1 && (
             <div className="carousel">
               <button
@@ -244,6 +266,8 @@ function App() {
   const [bounds, setBounds] = useState(null),
     [selected, setSelected] = useState(null),
     [focus, setFocus] = useState(null);
+  const [hoveredId, setHoveredId] = useState(null);
+  const [focusedCardId, setFocusedCardId] = useState(null);
   const [panel, setPanel] = useState(""),
     [sort, setSort] = useState(false),
     [mobileMap, setMobileMap] = useState(true);
@@ -255,6 +279,9 @@ function App() {
   );
   let visible = filtered.filter((p) => inView(p, bounds));
   if (sort) visible.sort((a, b) => a.name.localeCompare(b.name));
+  const highlightId = [hoveredId, focusedCardId].find((id) =>
+    visible.some((p) => p.id === id)
+  );
   const active = Boolean(query || tags.length || selectedTypes.length);
   function clear() {
     setTypes([]);
@@ -276,11 +303,14 @@ function App() {
       document.removeEventListener("keydown", shortcut);
     };
   }, []);
+  function showOnMap(p) {
+    setFocus({ place: p });
+    setMobileMap(true);
+  }
   function pick(p) {
     setQuery(p.name);
     setPanel("");
-    setFocus({ place: p });
-    setMobileMap(true);
+    showOnMap(p);
     search.current.blur();
   }
   return (
@@ -425,7 +455,13 @@ function App() {
           </div>
           <div className="cards">
             {visible.map((p) => (
-              <PlaceCard place={p} onOpen={setSelected} key={p.id} />
+              <PlaceCard
+                place={p}
+                onOpen={setSelected}
+                onHover={setHoveredId}
+                onFocus={setFocusedCardId}
+                key={p.id}
+              />
             ))}
             {!visible.length && (
               <div className="empty">
@@ -443,6 +479,7 @@ function App() {
           onBounds={setBounds}
           onOpen={setSelected}
           focus={focus}
+          highlightId={highlightId}
           visible={mobileMap}
         />
       </div>
@@ -458,6 +495,10 @@ function App() {
           place={selected}
           key={selected.id}
           onClose={() => setSelected(null)}
+          onZoom={() => {
+            showOnMap(selected);
+            setSelected(null);
+          }}
         />
       )}
     </main>

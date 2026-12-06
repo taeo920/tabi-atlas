@@ -1,5 +1,203 @@
 [
   {
+    "id": "tokyo",
+    "name": "Tokyo",
+    "japanese": "東京",
+    "neighborhood": "Kantō",
+    "lat": 35.6796,
+    "lng": 139.7394,
+    "types": [
+      "Explore"
+    ],
+    "tags": [
+      "City",
+      "Shopping",
+      "Nightlife"
+    ],
+    "description": "Explore Tokyo by neighborhood. Start with the lanes of Shinjuku and Golden Gai, the shops of Shibuya and Akihabara, or the temple streets of Asakusa and the museums of Ueno.",
+    "website": "https://www.gotokyo.org/en/",
+    "transit": "Tokyo Station is a shinkansen hub. Use JR trains and the Tokyo Metro or Toei Subway to connect neighborhoods.",
+    "notes": "The outline covers the central sightseeing area. The Ghibli Museum is farther west in Mitaka.",
+    "boundary": [
+      [
+        35.73,
+        139.686
+      ],
+      [
+        35.748,
+        139.729
+      ],
+      [
+        35.749,
+        139.797
+      ],
+      [
+        35.718,
+        139.824
+      ],
+      [
+        35.674,
+        139.822
+      ],
+      [
+        35.635,
+        139.789
+      ],
+      [
+        35.627,
+        139.74
+      ],
+      [
+        35.646,
+        139.676
+      ],
+      [
+        35.69,
+        139.673
+      ]
+    ],
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Tokyo_-_Sunset_Skyline.jpg/960px-Tokyo_-_Sunset_Skyline.jpg",
+        "alt": "Tokyo skyline and Mount Fuji at sunset",
+        "credit": "Fred Cherrygarden · CC BY-SA 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Tokyo_-_Sunset_Skyline.jpg"
+      }
+    ]
+  },
+  {
+    "id": "kyoto",
+    "name": "Kyoto",
+    "japanese": "京都",
+    "neighborhood": "Kansai",
+    "lat": 35.0145,
+    "lng": 135.7475,
+    "types": [
+      "Explore"
+    ],
+    "tags": [
+      "City",
+      "Temples",
+      "Walking"
+    ],
+    "description": "Explore the historic streets of Gion and Higashiyama, the Kamo River and Nishiki Market. Arashiyama is to the west, and Fushimi Inari’s torii paths are south of the city center.",
+    "website": "https://kyoto.travel/en/",
+    "transit": "Kyoto Station connects to the Tokaido Shinkansen and local trains. Use the subway and local rail where practical, with city buses for the last leg to some sights.",
+    "notes": "The outline covers the main sightseeing areas around the city center.",
+    "boundary": [
+      [
+        35.022,
+        135.658
+      ],
+      [
+        35.052,
+        135.701
+      ],
+      [
+        35.052,
+        135.783
+      ],
+      [
+        35.026,
+        135.803
+      ],
+      [
+        34.985,
+        135.804
+      ],
+      [
+        34.955,
+        135.786
+      ],
+      [
+        34.951,
+        135.747
+      ],
+      [
+        34.968,
+        135.704
+      ],
+      [
+        34.986,
+        135.667
+      ]
+    ],
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/JP_%E6%97%A5%E6%9C%AC_Japan_%E4%BA%AC%E9%83%BD_Kyoto_%E6%9D%B1%E5%B1%B1%E5%8D%80_Higashiyama-ku_tourist_%E4%B8%89%E5%B9%B4%E5%9D%82_Sannen-zaka_Street_n_temple_June_2026_N13P_08.jpg/960px-JP_%E6%97%A5%E6%9C%AC_Japan_%E4%BA%AC%E9%83%BD_Kyoto_%E6%9D%B1%E5%B1%B1%E5%8D%80_Higashiyama-ku_tourist_%E4%B8%89%E5%B9%B4%E5%9D%82_Sannen-zaka_Street_n_temple_June_2026_N13P_08.jpg",
+        "alt": "Sannenzaka street in Kyoto’s Higashiyama district",
+        "credit": "HAGAT hOMSZE · CC0 1.0",
+        "source": "https://commons.wikimedia.org/wiki/File:JP_%E6%97%A5%E6%9C%AC_Japan_%E4%BA%AC%E9%83%BD_Kyoto_%E6%9D%B1%E5%B1%B1%E5%8D%80_Higashiyama-ku_tourist_%E4%B8%89%E5%B9%B4%E5%9D%82_Sannen-zaka_Street_n_temple_June_2026_N13P_08.jpg"
+      }
+    ]
+  },
+  {
+    "id": "osaka",
+    "name": "Osaka",
+    "japanese": "大阪",
+    "neighborhood": "Kansai",
+    "lat": 34.6856,
+    "lng": 135.4967,
+    "types": [
+      "Explore"
+    ],
+    "tags": [
+      "City",
+      "Nightlife",
+      "Walking"
+    ],
+    "description": "Explore Dōtonbori and Namba after dark, then head north to Umeda or east to Osaka Castle. Universal Studios Japan is out by the bay, west of the city center.",
+    "website": "https://osaka-info.jp/en/",
+    "transit": "Long-distance shinkansen trains stop at Shin-Osaka. The Osaka Metro Midosuji Line connects Shin-Osaka, Umeda, Namba, and Tennoji. Use the JR Yumesaki Line for Universal City.",
+    "notes": "The outline covers the central city and main visitor areas toward the bay and Nagai.",
+    "boundary": [
+      [
+        34.735,
+        135.469
+      ],
+      [
+        34.745,
+        135.51
+      ],
+      [
+        34.72,
+        135.557
+      ],
+      [
+        34.666,
+        135.557
+      ],
+      [
+        34.602,
+        135.536
+      ],
+      [
+        34.601,
+        135.487
+      ],
+      [
+        34.622,
+        135.435
+      ],
+      [
+        34.65,
+        135.409
+      ],
+      [
+        34.683,
+        135.418
+      ]
+    ],
+    "images": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Osaka_-_Osaka192.jpg/960px-Osaka_-_Osaka192.jpg",
+        "alt": "Illuminated billboards above the Dōtonbori canal in Osaka",
+        "credit": "lumoplank · CC0 1.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Osaka_-_Osaka192.jpg"
+      }
+    ]
+  },
+  {
     "id": "ghibli-museum",
     "name": "Ghibli Museum",
     "japanese": "三鷹の森ジブリ美術館",

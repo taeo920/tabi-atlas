@@ -10,6 +10,24 @@ function svgPin(color) {
     '" stroke="#262435" stroke-width="2"/><circle cx="16" cy="15" r="5" fill="#262435"/></svg>'
   );
 }
+function highlightControls() {
+  const overlays = new Map();
+  let active;
+  return {
+    register: (id, update) => overlays.set(id, update),
+    clear() {
+      overlays.clear();
+      active = undefined;
+    },
+    show(id) {
+      const next = overlays.get(id);
+      if (next === active) return;
+      active?.(false);
+      next?.(true);
+      active = next;
+    },
+  };
+}
 export function leafletMap(host, onBounds, onOpen, overview) {
   const L = window.L;
   const map = L.map(host, {
@@ -36,6 +54,7 @@ export function leafletMap(host, onBounds, onOpen, overview) {
       '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
   }).addTo(map);
   const group = L.layerGroup().addTo(map);
+  const highlights = highlightControls();
   const report = () => {
     const b = map.getBounds();
     onBounds({
@@ -60,8 +79,16 @@ export function leafletMap(host, onBounds, onOpen, overview) {
   return {
     reset,
     zoom: (delta) => map.setZoom(map.getZoom() + delta),
-    focus: (p) => map.setView([p.lat, p.lng], Math.max(map.getZoom(), 14)),
+    focus(p) {
+      if (p.boundary) {
+        map.fitBounds(p.boundary, { padding: [40, 48], maxZoom: 17 });
+      } else {
+        map.setView([p.lat, p.lng], Math.max(map.getZoom(), 14));
+      }
+    },
+    highlight: highlights.show,
     render(places) {
+      highlights.clear();
       group.clearLayers();
       for (const p of places) {
         if (p.boundary) {
@@ -79,6 +106,12 @@ export function leafletMap(host, onBounds, onOpen, overview) {
             interactive: true,
           });
           area.on("click", () => onOpen(p));
+          highlights.register(p.id, (active) => {
+            area.setStyle({
+              weight: active ? 4 : 2,
+              fillOpacity: active ? 0.58 : 0.32,
+            });
+          });
         } else {
           const icon = L.divIcon({
             className: "atlas-pin",
@@ -86,9 +119,19 @@ export function leafletMap(host, onBounds, onOpen, overview) {
             iconSize: [32, 40],
             iconAnchor: [16, 38],
           });
-          L.marker([p.lat, p.lng], { icon, title: p.name, alt: p.name })
+          const marker = L.marker([p.lat, p.lng], {
+            icon,
+            title: p.name,
+            alt: p.name,
+          })
             .addTo(group)
             .on("click", () => onOpen(p));
+          highlights.register(p.id, (active) => {
+            marker.setZIndexOffset(active ? 1000 : 0);
+            marker
+              .getElement()
+              ?.classList.toggle("atlas-pin-highlighted", active);
+          });
         }
       }
     },
@@ -159,7 +202,9 @@ export async function googleMap(host, onBounds, onOpen, key, overview) {
   });
   reset();
   let overlays = [];
+  const highlights = highlightControls();
   function clear() {
+    highlights.clear();
     overlays.forEach((o) => {
       g.event.clearInstanceListeners(o);
       o.setMap(null);
@@ -169,10 +214,17 @@ export async function googleMap(host, onBounds, onOpen, key, overview) {
   return {
     reset,
     zoom: (delta) => map.setZoom(map.getZoom() + delta),
-    focus: (p) => {
-      map.panTo({ lat: p.lat, lng: p.lng });
-      map.setZoom(Math.max(map.getZoom(), 14));
+    focus(p) {
+      if (p.boundary) {
+        const bounds = new g.LatLngBounds();
+        for (const [lat, lng] of p.boundary) bounds.extend({ lat, lng });
+        map.fitBounds(bounds, 48);
+      } else {
+        map.panTo({ lat: p.lat, lng: p.lng });
+        map.setZoom(Math.max(map.getZoom(), 14));
+      }
     },
+    highlight: highlights.show,
     render(places) {
       clear();
       for (const p of places) {
@@ -188,17 +240,27 @@ export async function googleMap(host, onBounds, onOpen, key, overview) {
           });
           polygon.addListener("click", () => onOpen(p));
           overlays.push(polygon);
+          highlights.register(p.id, (active) => {
+            polygon.setOptions({
+              strokeWeight: active ? 4 : 2,
+              fillOpacity: active ? 0.58 : 0.32,
+            });
+          });
         }
+        const pinUrl =
+          "data:image/svg+xml," + encodeURIComponent(svgPin(color));
+        const pinIcon = (active) => ({
+          url: pinUrl,
+          scaledSize: new g.Size(active ? 44 : 32, active ? 55 : 40),
+          anchor: active ? new g.Point(22, 52) : new g.Point(16, 38),
+        });
         const marker = new g.Marker({
           map,
           position: { lat: p.lat, lng: p.lng },
           title: p.name,
           icon: p.boundary
             ? { path: g.SymbolPath.CIRCLE, scale: 0 }
-            : {
-                url: "data:image/svg+xml," + encodeURIComponent(svgPin(color)),
-                anchor: new g.Point(16, 38),
-              },
+            : pinIcon(false),
           label: p.boundary
             ? {
                 text: p.name,
@@ -211,6 +273,12 @@ export async function googleMap(host, onBounds, onOpen, key, overview) {
         });
         marker.addListener("click", () => onOpen(p));
         overlays.push(marker);
+        if (!p.boundary) {
+          highlights.register(p.id, (active) => {
+            marker.setIcon(pinIcon(active));
+            marker.setZIndex(active ? 1000000 : undefined);
+          });
+        }
       }
     },
     destroy() {
