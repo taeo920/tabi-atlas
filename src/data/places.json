@@ -380,6 +380,63 @@
     }
   },
   {
+    "id": "harajuku",
+    "name": "Harajuku",
+    "japanese": "原宿",
+    "neighborhood": "Shibuya, Tokyo",
+    "lat": 35.6688,
+    "lng": 139.7053,
+    "types": [
+      "Explore"
+    ],
+    "tags": [
+      "Shopping",
+      "Walking"
+    ],
+    "description": "Browse street fashion and pop-culture shops on Takeshita Street, then explore the side streets around Cat Street and Omotesando.",
+    "website": "https://www.gotokyo.org/en/destinations/western-tokyo/harajuku/",
+    "transit": "Start at the Takeshita Exit of JR Harajuku Station on the Yamanote Line, or use Tokyo Metro Meiji-jingumae Station on the Chiyoda or Fukutoshin Line.",
+    "notes": "The outline is approximate and covers the main shopping streets east of Harajuku Station.",
+    "boundary": [
+      [
+        35.6716,
+        139.7028
+      ],
+      [
+        35.6721,
+        139.7063
+      ],
+      [
+        35.6704,
+        139.7094
+      ],
+      [
+        35.6676,
+        139.7103
+      ],
+      [
+        35.6657,
+        139.7062
+      ],
+      [
+        35.6667,
+        139.7035
+      ],
+      [
+        35.6685,
+        139.7023
+      ]
+    ],
+    "images": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Takeshita_Street.jpg/960px-Takeshita_Street.jpg",
+        "alt": "Shops and pedestrians on Takeshita Street in Harajuku",
+        "credit": "Syced · CC0 1.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Takeshita_Street.jpg"
+      }
+    ]
+  },
+  {
     "id": "golden-gai",
     "name": "Shinjuku Golden Gai",
     "japanese": "新宿ゴールデン街",
@@ -779,6 +836,29 @@
     }
   },
   {
+    "id": "gundam-statue-fukuoka",
+    "name": "Gundam Statue",
+    "japanese": "実物大νガンダム立像",
+    "neighborhood": "Naka, Hakata Ward, Fukuoka",
+    "lat": 33.566062,
+    "lng": 130.441124,
+    "types": [
+      "Do"
+    ],
+    "tags": [
+      "Animation",
+      "Outdoor"
+    ],
+    "description": "See the 24.8-meter RX-93ff ν Gundam in the outdoor Forest Park plaza at LaLaport Fukuoka. The statue moves during daytime shows, and evening shows use projections on the mall wall.",
+    "website": "https://rx93ff-gundam-statue.jp/en/",
+    "transit": "LaLaport Fukuoka is about a 9-minute walk from JR Takeshita Station on the Kagoshima Main Line. A direct bus from the station also stops at the mall.",
+    "notes": "LaLaport Fukuoka, 6-23-1 Naka, Hakata Ward, Fukuoka. The statue is outside the Forest Park entrance on the first floor. Viewing is free.",
+    "hours": {
+      "summary": "Daytime shows run on the hour from 10:00 to 18:00. Evening shows run at scheduled times from 19:00 to 21:00. Check the official schedule for changes before visiting.",
+      "source": "https://rx93ff-gundam-statue.jp/en/"
+    }
+  },
+  {
     "id": "teamlab-ruins-and-heritage",
     "name": "teamLab Ruins and Heritage: Rinkan Spa & Tea Ceremony",
     "japanese": "チームラボ 廃墟と遺跡",
@@ -992,6 +1072,146 @@
     "hours": {
       "summary": "Daily 11:00–21:00, with last entry and last order at 20:30. Reserved experiences have separate time slots.",
       "source": "https://dawn2021.orylab.com/en/"
+    }
+  },
+  {
+    "id": "planetarium-bar-tokyo",
+    "name": "Planetarium Bar",
+    "japanese": "プラネタリウムBAR",
+    "neighborhood": "Shirokanedai, Tokyo",
+    "lat": 35.638417,
+    "lng": 139.723363,
+    "types": [
+      "Eat"
+    ],
+    "tags": [
+      "Bar",
+      "Nightlife",
+      "Planetarium"
+    ],
+    "description": "A fifth-floor cocktail bar on Platinum Street where two Megastar projectors cast a star field across the room.",
+    "website": "https://www.planetarium-bar.com/",
+    "transit": "Walk about three minutes from exit 1 of Shirokanedai Station on the Tokyo Metro Namboku or Toei Mita line. The bar is on the fifth floor of the Tsutsui Shirokanedai Building.",
+    "notes": "Seating is limited to two hours per group. The official menu lists a reduced cover for early departures.",
+    "prices": [
+      {
+        "title": "Standard cover charge",
+        "jpy": 1100,
+        "description": "Per person. Drinks and food are separate."
+      },
+      {
+        "title": "Early-departure cover charge",
+        "jpy": 440,
+        "description": "Leave by 20:00 on weekdays or by 19:00 on weekends and public holidays."
+      },
+      {
+        "title": "Custom five-minute sky projection",
+        "jpy": 1100,
+        "description": "Optional. Choose a date and time for the star field."
+      }
+    ],
+    "hours": {
+      "summary": "Mon–Fri 18:00–02:00, Sat 17:00–02:00, Sun and public holidays 17:00–00:00.",
+      "source": "https://planetarium-bar.com/menu/index.html"
+    }
+  },
+  {
+    "id": "kabukicho-robot-restaurant",
+    "name": "Kabukicho Robot Restaurant (Closed)",
+    "japanese": "ロボットレストラン",
+    "neighborhood": "Kabukicho, Shinjuku, Tokyo",
+    "lat": 35.694372,
+    "lng": 139.702805,
+    "types": [
+      "Do"
+    ],
+    "tags": [
+      "Nightlife",
+      "Robotics",
+      "Show",
+      "Closed"
+    ],
+    "description": "Former home of the neon-lit Shinjuku cabaret known for giant robots, dancers and live percussion. The original show has permanently closed.",
+    "website": "https://en.japantravel.com/tokyo/shinjukus-robot-restaurant/25499",
+    "transit": "The pin marks the former venue at 1-7-7 Kabukicho, a short walk from Seibu-Shinjuku Station.",
+    "notes": "For a similar show, look up Samurai Restaurant TIME, a separate production at the same address.",
+    "hours": {
+      "summary": "Permanently closed.",
+      "source": "https://en.japantravel.com/tokyo/shinjukus-robot-restaurant/25499"
+    }
+  },
+  {
+    "id": "gotokuji-temple",
+    "name": "Gotokuji Temple",
+    "japanese": "豪徳寺",
+    "neighborhood": "Gotokuji, Setagaya, Tokyo",
+    "lat": 35.648772,
+    "lng": 139.647417,
+    "types": [
+      "Do"
+    ],
+    "tags": [
+      "Temples",
+      "Walking",
+      "Maneki-neko"
+    ],
+    "description": "A Buddhist temple in Setagaya known for the rows of white maneki-neko figurines left as offerings by visitors.",
+    "website": "https://gotokuji.jp/en/",
+    "transit": "Walk five minutes from Miyanosaka Station on the Tokyu Setagaya Line or 15 minutes from Gotokuji Station on the Odakyu Line.",
+    "notes": "If you want to buy a beckoning cat figurine, go during temple office hours.",
+    "prices": [
+      {
+        "title": "Temple grounds",
+        "jpy": 0
+      }
+    ],
+    "images": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Manekineko_%40_Gotoku-ji_Temple_%40_Setagaya_%2813796464425%29.jpg/960px-Manekineko_%40_Gotoku-ji_Temple_%40_Setagaya_%2813796464425%29.jpg",
+        "alt": "Rows of beckoning cat figurines at Gotokuji Temple",
+        "credit": "Guilhem Vellut · CC BY 2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Manekineko_@_Gotoku-ji_Temple_@_Setagaya_(13796464425).jpg"
+      }
+    ],
+    "hours": {
+      "summary": "Temple grounds 06:00–17:00. Temple office 08:00–15:00.",
+      "source": "https://gotokuji.jp/en/"
+    }
+  },
+  {
+    "id": "vampire-cafe-tokyo",
+    "name": "Vampire Café",
+    "japanese": "ヴァンパイアカフェ",
+    "neighborhood": "Ginza, Tokyo",
+    "lat": 35.670465,
+    "lng": 139.762672,
+    "types": [
+      "Eat"
+    ],
+    "tags": [
+      "Themed dining",
+      "Nightlife",
+      "Reservations"
+    ],
+    "description": "A vampire-themed dinner restaurant in Ginza with red velvet, coffins and theatrically presented dishes and drinks.",
+    "website": "https://www.dd-holdings.jp/shops/vampirecafe/ginza",
+    "transit": "Walk three minutes from Ginza subway station exit B3 or seven minutes from JR Shimbashi Station. The restaurant is on the seventh floor of the La Pe Building.",
+    "notes": "Reserve through the official site if going as a group. Ask about gluten-free pescatarian options and cross-contact before booking.",
+    "prices": [
+      {
+        "title": "Cover charge",
+        "jpy": 550,
+        "description": "Applies to à la carte orders."
+      },
+      {
+        "title": "Typical dinner budget",
+        "jpy": 4500,
+        "description": "The restaurant’s published average spend, which varies by order."
+      }
+    ],
+    "hours": {
+      "summary": "Daily 17:00–23:00. Holiday hours may vary.",
+      "source": "https://www.dd-holdings.jp/shops/vampirecafe/ginza/access"
     }
   }
 ]
